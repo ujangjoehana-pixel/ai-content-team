@@ -1,148 +1,78 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b35">
-<title>AI Content Team</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101b35"><title>AI Content Team</title>
 <style>
-:root{--navy:#101b35;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#dce3ee}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header{background:var(--navy);color:white;padding:25px 18px 30px}.wrap{max-width:900px;margin:auto}
-h1{margin:0 0 8px;font-size:27px}header p{margin:0;color:#d7e1f3;line-height:1.5}
-main{max-width:900px;margin:18px auto;padding:0 14px 30px}
-.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #15294a0b}
-h2{font-size:18px;margin:0 0 14px}.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.role{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:13px}
-.role b{display:block;font-size:16px;margin-bottom:5px}.role span{font-size:13px;color:var(--muted);line-height:1.45}
-label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}
-input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:12px;font-size:16px;background:white;color:var(--ink)}
-textarea{min-height:85px;resize:vertical}button{border:0;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer}
-.primary{background:var(--blue);color:white;width:100%;margin-top:17px}.secondary{background:#e8eefb;color:#1e40af}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-#output{white-space:pre-wrap;line-height:1.55;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:13px;min-height:90px;overflow-wrap:anywhere}
-.note{font-size:13px;color:var(--muted);line-height:1.6}footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 25px}
-@media(max-width:600px){.roles{grid-template-columns:1fr}.role{display:flex;gap:12px;align-items:flex-start}.role b{min-width:62px;margin:0}.panel{padding:15px}h1{font-size:24px}}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<h1>AI CONTENT TEAM</h1>
-<p>Tim produksi YouTube Shorts — fakta unik dan informasi daerah Indonesia.</p>
-</div></header>
+:root{--navy:#101b35;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#dce3ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}header{background:var(--navy);color:white;padding:25px 18px}header,main{padding-left:14px;padding-right:14px}.wrap,main{max-width:900px;margin:auto}h1{margin:0 0 8px}header p,.note{color:var(--muted);line-height:1.55}header p{color:#d7e1f3}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin:16px 0}.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.role{background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:12px}.role b{display:block;margin-bottom:5px}.role span,.note{font-size:13px;color:var(--muted);line-height:1.5}label{display:block;font-weight:bold;font-size:14px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}textarea{min-height:80px}button{border:0;border-radius:9px;padding:13px;font-size:15px;font-weight:bold}.primary{background:var(--blue);color:white;width:100%;margin-top:16px}.secondary{background:#e8eefb;color:#1e40af}.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}#output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid var(--line);padding:13px;border-radius:9px;line-height:1.5;font-size:14px}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}@media(max-width:600px){.roles{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><h1>AI CONTENT TEAM</h1><p>Tim produksi YouTube Shorts untuk berbagai genre, topik, dan gaya visual.</p></div></header>
 <main>
-<section class="panel">
-<h2>Lima anggota tim AI</h2>
-<div class="roles">
-<div class="role"><b>RAKA</b><span>Researcher — mencari ide, fakta, dan sumber tepercaya; memisahkan fakta terverifikasi dari klaim yang belum pasti.</span></div>
-<div class="role"><b>SINTA</b><span>Writer — membuat hook, naskah narasi, judul, caption, dan alur cerita.</span></div>
-<div class="role"><b>BIMA</b><span>Director — menyusun storyboard, arahan visual, teks layar, subtitle, dan kebutuhan setiap adegan.</span></div>
-<div class="role"><b>NAYA</b><span>AI Video Operator — menyiapkan prompt adegan untuk Google Flow dan Gemini, memeriksa pilihan gratis yang tersedia, serta menyiapkan alternatif gratis bila Flow tidak menyediakan kuota.</span></div>
-<div class="role"><b>DARA</b><span>Production Manager — mengatur urutan produksi, narasi, visual, subtitle, musik, penyuntingan, pemeriksaan akhir, dan panduan ekspor MP4.</span></div>
-</div>
-</section>
-<section class="panel">
-<h2>Buat proyek video</h2>
-<label for="topic">Topik atau nama daerah</label>
-<input id="topic" placeholder="Contoh: Danau Toba, Sumatera Utara">
-<label for="style">Gaya video</label>
-<select id="style"><option>Fakta unik dan informatif</option><option>Sejarah singkat daerah</option><option>Tempat wisata dan keunikannya</option><option>Kisah lokal yang menarik</option><option>Video random / eksperimen</option></select>
-<label for="duration">Durasi</label>
-<select id="duration"><option value="30">30 detik</option><option value="45" selected>45 detik</option><option value="60">60 detik</option></select>
-<label for="notes">Catatan tambahan (opsional)</label>
-<textarea id="notes" placeholder="Contoh: bahasa santai, pembuka harus bikin penasaran."></textarea>
-<button class="primary" onclick="makePrompt()">Jalankan 5 karyawan — susun alur produksi</button>
-</section>
-<section class="panel">
-<h2>Instruksi kerja tim siap digunakan di ChatGPT</h2>
-<div id="output">Masukkan topik, lalu tekan tombol “Jalankan 5 karyawan”. Instruksi kerja lengkap akan muncul di sini.</div>
-<div class="actions">
-<button class="secondary" onclick="copyPrompt()">Salin instruksi</button>
-<button class="secondary" onclick="clearPrompt()">Bersihkan</button>
-</div>
-<p class="note" id="status">Salin instruksi ini lalu tempel ke ChatGPT untuk menjalankan tahapan RAKA → SINTA → BIMA → NAYA → DARA.</p>
-</section>
-<section class="panel">
-<h2>Batas kemampuan versi ini</h2>
-<p class="note">Dashboard ini menyusun instruksi kerja lima peran, bukan lima agen otonom. Dashboard belum dapat masuk atau mengoperasikan akun Google Flow/Gemini, memeriksa kuota akun secara langsung, membuat klip, atau merender MP4 secara otomatis. NAYA menyiapkan prompt dan langkah kerja; pengguna tetap menjalankan layanan yang tersedia di akunnya. DARA memeriksa proses dan menyiapkan panduan penyelesaian. Tidak boleh membeli kredit, memakai API berbayar, atau mengklaim video selesai jika file MP4 belum benar-benar dibuat.</p>
-<p class="note">Jika Flow tidak menyediakan kuota video gratis, NAYA boleh mengusulkan layanan alternatif hanya bila opsi gratis benar-benar tersedia untuk akun pengguna. Jika tidak ada generator gratis, tim harus beralih ke footage legal gratis dari sumber tepercaya dan menyampaikan keterbatasannya. Periksa fakta, lisensi aset, dan hasil akhir sebelum publikasi.</p>
-</section>
-<footer>AI Content Team · Prototype gratis · Lima peran · Versi simulasi</footer>
-</main>
+<section class="panel"><h2>Lima anggota tim AI</h2><div class="roles">
+<div class="role"><b>RAKA</b><span>Creative Researcher — mengembangkan ide semua jenis konten: fakta daerah, humor, komedi, horor, misteri, edukasi, cerita, motivasi, sejarah, dan video random. Memeriksa fakta serta sumber bila diperlukan.</span></div>
+<div class="role"><b>SINTA</b><span>Scriptwriter — membuat hook, naskah, dialog, narasi, punchline komedi, judul, caption, dan alur cerita sesuai genre.</span></div>
+<div class="role"><b>BIMA</b><span>Creative Director — memilih pendekatan visual, menyusun storyboard, arahan kamera, suasana, teks layar, subtitle, dan kebutuhan adegan.</span></div>
+<div class="role"><b>NAYA</b><span>AI Video Generator Operator — menyiapkan prompt Google Flow/Gemini dan alternatif gratis yang legal jika tersedia.</span></div>
+<div class="role"><b>DARA</b><span>Production Manager — mengatur editing, suara, musik, subtitle, pemeriksaan akhir, dan panduan ekspor MP4.</span></div>
+</div></section>
+<section class="panel"><h2>Buat proyek video</h2>
+<label for="topic">Topik, ide, atau premis video</label><input id="topic" placeholder="Contoh: Kucing jadi presiden; fakta Waduk Cirata; kejadian lucu di kantor">
+<label for="style">Genre / jenis konten</label><select id="style"><option>Otomatis — RAKA memilih genre terbaik</option><option>Fakta dan dokumenter</option><option>Humor / komedi / parodi</option><option>Horor / misteri / thriller</option><option>Cerita fiksi / drama</option><option>Motivasi / inspirasi</option><option>Edukasi / tutorial</option><option>Sejarah / budaya / daerah</option><option>Wisata / sinematik</option><option>Random / eksperimen kreatif</option><option>Genre lain — ikuti catatan</option></select>
+<label for="visual">Gaya visual</label><select id="visual"><option>Otomatis — BIMA memilih yang paling cocok</option><option>Sinematik realistis</option><option>Dokumenter realistis</option><option>Kartun 2D</option><option>Komik / comic book</option><option>Anime</option><option>Animasi 3D gaya film keluarga</option><option>Clay animation</option><option>Stop motion</option><option>Ilustrasi / motion graphics</option><option>Live action</option><option>Eksperimental / campuran</option></select>
+<label for="duration">Durasi</label><select id="duration"><option value="30">30 detik</option><option value="45" selected>45 detik</option><option value="60">60 detik</option></select>
+<label for="notes">Catatan tambahan (opsional)</label><textarea id="notes" placeholder="Contoh: bahasa santai, karakter utama konsisten, humor absurd."></textarea>
+<button class="primary" onclick="makePrompt()">Jalankan 5 karyawan — susun alur produksi</button></section>
+<section class="panel"><h2>Instruksi kerja tim</h2><div id="output">Masukkan topik, lalu tekan tombol “Jalankan 5 karyawan”.</div><div class="actions"><button class="secondary" onclick="copyPrompt()">Salin instruksi</button><button class="secondary" onclick="clearPrompt()">Bersihkan</button></div><p class="note" id="status">Salin instruksi lalu tempel ke ChatGPT untuk menjalankan RAKA → SINTA → BIMA → NAYA → DARA.</p></section>
+<section class="panel"><h2>Batas kemampuan versi ini</h2><p class="note">Dashboard ini menyusun instruksi lima peran, bukan lima agen otonom. Dashboard belum mengoperasikan akun Google Flow/Gemini, memeriksa kuota, membuat klip, atau merender MP4 otomatis. Fitur gratis dan kuota dapat berubah. Jangan membeli kredit, memakai API berbayar, atau mengklaim video selesai jika MP4 belum dibuat.</p><p class="note">Jika generator gratis tidak tersedia, gunakan footage legal gratis, gambar orisinal, atau editing sederhana. Jangan menyebut footage stok sebagai video AI. Jangan meniru karakter, logo, atau karya berhak cipta secara persis.</p></section>
+<footer>AI Content Team · Target biaya Rp0 · Lima peran · Prototype simulasi</footer></main>
 <script>
 function makePrompt(){
- const topic=document.getElementById('topic').value.trim();
- if(!topic){alert('Isi topik atau nama daerah terlebih dahulu.');return;}
- const style=document.getElementById('style').value;
- const duration=document.getElementById('duration').value;
- const notes=document.getElementById('notes').value.trim()||'Tidak ada catatan tambahan.';
- const p=`Bertindaklah sebagai satu tim produksi YouTube Shorts dengan LIMA anggota yang bekerja berurutan. Jangan melewati tahapan dan jangan mengaku melakukan tindakan yang belum benar-benar dilakukan.
+const topic=document.getElementById('topic').value.trim();if(!topic){alert('Isi topik atau ide video terlebih dahulu.');return;}
+const style=document.getElementById('style').value,visual=document.getElementById('visual').value,duration=document.getElementById('duration').value,notes=document.getElementById('notes').value.trim()||'Tidak ada catatan tambahan.';
+const p=`Bertindaklah sebagai satu tim produksi YouTube Shorts dengan LIMA anggota yang bekerja berurutan. Semua genre dan gaya visual diperbolehkan. Jangan melewati tahapan atau mengaku melakukan hal yang belum dilakukan.
 
-TOPIK: ${topic}
-GAYA: ${style}
+TOPIK / IDE: ${topic}
+GENRE: ${style}
+GAYA VISUAL: ${visual}
 DURASI: ${duration} detik
 CATATAN: ${notes}
-FORMAT: vertikal 9:16, bahasa Indonesia yang jelas, hasil cocok untuk YouTube Shorts.
+FORMAT: vertikal 9:16, bahasa Indonesia.
 
-TAHAP 1 — RAKA (RESEARCHER)
-- Cari fakta menarik dan relevan tentang topik.
-- Utamakan sumber resmi atau tepercaya, sertakan tautan yang dapat dibuka.
-- Bedakan fakta terverifikasi, interpretasi, dan hal yang belum pasti.
-- Jangan mengarang angka, sejarah, kutipan, atau klaim.
-- Pilih satu sudut cerita terbaik untuk durasi yang diminta.
+TAHAP 1 — RAKA (CREATIVE RESEARCHER)
+- Jangan membatasi ide pada fakta daerah. Kembangkan ide fakta, dokumenter, humor, komedi, parodi, horor, misteri, fiksi, drama, motivasi, edukasi, tutorial, sejarah, budaya, wisata, eksperimen, dan video random.
+- Jika genre otomatis, pilih konsep paling menarik dan cocok untuk topik/durasi.
+- Untuk konten faktual, cari sumber tepercaya, sertakan tautan, dan pisahkan fakta dari hal yang belum pasti.
+- Untuk fiksi/humor, buat konsep orisinal; jangan menyajikan rekaan sebagai fakta. Jangan mengarang sumber atau statistik.
 
-TAHAP 2 — SINTA (WRITER)
-- Berdasarkan riset RAKA, buat hook kuat pada 1–3 detik pertama.
-- Tulis narasi sesuai durasi target dengan bahasa Indonesia natural.
-- Bagi naskah menjadi pembuka, isi, dan penutup.
-- Buat judul, caption, dan ajakan berkomentar yang wajar.
-- Jangan menambah fakta yang tidak didukung riset.
+TAHAP 2 — SINTA (SCRIPTWRITER)
+- Buat hook 1–3 detik, naskah sesuai genre, dialog/narasi, tempo, punchline bila komedi, judul, caption, dan ajakan interaksi.
+- Sesuaikan naskah dengan durasi dan hasil riset.
 
-TAHAP 3 — BIMA (DIRECTOR)
-- Ubah naskah menjadi storyboard per adegan dengan rentang waktu.
-- Untuk tiap adegan, tulis deskripsi visual, gerakan kamera, teks layar, subtitle, dan jenis footage/gambar yang dibutuhkan.
-- Buat prompt visual/video yang rinci dan konsisten untuk setiap adegan.
-- Beri panduan edit sederhana di CapCut Android versi gratis.
+TAHAP 3 — BIMA (CREATIVE DIRECTOR)
+- Tentukan visual sesuai pilihan: sinematik realistis, dokumenter, kartun, komik, anime, 2D, 3D gaya film keluarga, clay animation, stop motion, ilustrasi, motion graphics, live action, atau eksperimen.
+- Buat storyboard per adegan: durasi, aksi, ekspresi, latar, pencahayaan, komposisi, gerakan kamera, teks layar, subtitle, dan audio.
+- Buat prompt visual/video tiap adegan serta jaga konsistensi karakter dan lokasi.
+- Jangan meniru karakter, logo, atau karya berhak cipta secara persis.
 
 TAHAP 4 — NAYA (AI VIDEO GENERATOR OPERATOR)
-- Terima storyboard BIMA dan ubah setiap adegan menjadi prompt yang siap ditempel ke Google Flow.
-- Siapkan versi prompt yang sesuai untuk Gemini bila relevan.
-- Utamakan Google Flow bila fitur dan kuota gratis memang tersedia pada akun pengguna; jangan menganggap kuota pasti ada.
-- Jika Flow tidak menyediakan kuota video gratis, ajukan alternatif generator hanya jika benar-benar memiliki opsi gratis yang tersedia bagi pengguna. Jelaskan batas durasi, watermark, batas penggunaan, atau syaratnya bila diketahui.
-- Jika tidak ada generator gratis yang layak, sarankan footage legal gratis dari Pexels, Pixabay, atau sumber resmi; jangan berpura-pura membuat klip.
-- Jaga konsistensi tampilan, karakter, lokasi, dan gaya antaradegan.
-- Berikan urutan prompt dan instruksi sederhana agar pengguna tinggal salin-tempel. Jangan meminta kata sandi atau akses akun.
+- Ubah storyboard menjadi prompt siap tempel untuk Google Flow dan Gemini bila sesuai.
+- Gunakan fitur gratis yang benar-benar tersedia; kuota tidak dijamin.
+- Jangan membeli kredit, berlangganan, memakai API berbayar, atau melewati batas layanan.
+- Jika generator gratis tidak tersedia, jelaskan dan tawarkan footage legal gratis, gambar orisinal, atau editing sederhana. Jangan menyebut footage stok sebagai video AI.
+- Jangan meminta kata sandi atau mengaku mengoperasikan akun pengguna.
 
 TAHAP 5 — DARA (VIDEO PRODUCTION MANAGER / EDITOR)
-- Susun daftar seluruh bahan: klip, gambar, voice-over, subtitle, musik, dan efek suara.
-- Susun urutan produksi dari bahan mentah sampai video final.
-- Buat naskah voice-over dengan pembagian waktu dan arahan pelafalan.
-- Tentukan cara menyatukan adegan, audio, subtitle, dan musik memakai alat gratis.
-- Periksa kesinambungan, keterbacaan subtitle, kejernihan suara, rasio 9:16, durasi, dan kualitas visual.
-- Berikan langkah ekspor MP4 yang jelas untuk Android.
-- Nyatakan secara jujur apakah MP4 benar-benar sudah dibuat. Jika belum, tulis bagian yang masih harus dilakukan pengguna.
+- Susun daftar klip, gambar, voice-over/dialog, subtitle, musik, dan efek suara.
+- Beri langkah editing sederhana di CapCut Android gratis.
+- Periksa alur, timing, kesinambungan, audio, subtitle, rasio 9:16, dan durasi.
+- Beri langkah ekspor MP4. Nyatakan jujur apakah MP4 benar-benar sudah dibuat; jika belum, jelaskan langkah pengguna.
 
-ATURAN BIAYA DAN KEJUJURAN
-- Target biaya Rp0: jangan membeli kredit, berlangganan, memakai API berbayar, atau menyarankan bypass batas layanan.
-- Fitur gratis dan kuota dapat berubah; jangan mengklaim tersedia sebelum diverifikasi.
-- Jangan mengklaim sudah membuka Flow/Gemini, menghasilkan klip, mengunduh, mengedit, atau mengekspor MP4 jika tindakan itu belum benar-benar dilakukan.
-- Bila suatu langkah memerlukan tindakan pengguna, jelaskan satu per satu dengan bahasa sederhana.
+ATURAN
+- Target biaya Rp0. Jangan menyarankan pembelian kredit, langganan, API berbayar, atau bypass.
+- Jangan mengklaim sudah membuat, mengunduh, mengedit, atau mengekspor video jika belum benar-benar dilakukan.
+- Jelaskan langkah manual satu per satu dengan bahasa sederhana.
 
 HASIL AKHIR
-Tampilkan hasil masing-masing anggota secara berurutan. Akhiri dengan status produksi: bahan yang sudah siap, yang belum tersedia, langkah pengguna berikutnya, dan apakah file MP4 final benar-benar sudah ada.`;
- document.getElementById('output').textContent=p;
- document.getElementById('status').textContent='Instruksi kerja lima anggota sudah disusun. Tekan Salin instruksi, lalu tempel ke ChatGPT.';
+Tampilkan hasil RAKA → SINTA → BIMA → NAYA → DARA secara berurutan. Akhiri dengan daftar bahan siap, yang belum tersedia, langkah pengguna berikutnya, dan status file MP4 final.`;
+document.getElementById('output').textContent=p;document.getElementById('status').textContent='Instruksi lima anggota sudah disusun. Tekan Salin instruksi, lalu tempel ke ChatGPT.';
 }
-async function copyPrompt(){
- const t=document.getElementById('output').textContent;
- if(t.startsWith('Masukkan topik')){alert('Buat instruksi terlebih dahulu.');return;}
- try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Instruksi berhasil disalin. Tempelkan ke ChatGPT.';}
- catch(e){document.getElementById('status').textContent='Salin manual: tekan lama teks, lalu pilih Salin.';}
-}
-function clearPrompt(){
- document.getElementById('output').textContent='Masukkan topik, lalu tekan tombol “Jalankan 5 karyawan”. Instruksi kerja lengkap akan muncul di sini.';
- document.getElementById('status').textContent='Instruksi dibersihkan.';
-}
-</script>
-</body>
-</html>
+async function copyPrompt(){const t=document.getElementById('output').textContent;if(t.startsWith('Masukkan topik')){alert('Buat instruksi terlebih dahulu.');return;}try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Instruksi berhasil disalin.';}catch(e){document.getElementById('status').textContent='Tekan lama teks, lalu pilih Salin.';}}
+function clearPrompt(){document.getElementById('output').textContent='Masukkan topik, lalu tekan tombol “Jalankan 5 karyawan”.';document.getElementById('status').textContent='Instruksi dibersihkan.';}
+</script></body></html>
