@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>AI Content Team</title>
+<style>
+:root{--navy:#101b35;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#dce3ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial, sans-serif}
+header{background:var(--navy);color:white;padding:25px 18px 30px}
+.wrap{max-width:850px;margin:auto}h1{margin:0 0 8px;font-size:27px}header p{margin:0;color:#d7e1f3;line-height:1.5}
+main{max-width:850px;margin:18px auto;padding:0 14px 30px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #15294a0b}
+h2{font-size:18px;margin:0 0 14px}.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.role{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:13px}
+.role b{display:block;font-size:16px;margin-bottom:5px}.role span{font-size:13px;color:var(--muted);line-height:1.4}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:12px;font-size:16px;background:white;color:var(--ink)}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white;width:100%;margin-top:17px}.secondary{background:#e8eefb;color:#1e40af}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+#output{white-space:pre-wrap;line-height:1.5;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:13px;min-height:90px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 25px}
+@media(max-width:560px){.roles{grid-template-columns:1fr}.role{display:flex;gap:12px;align-items:center}.role b{min-width:62px;margin:0}.panel{padding:15px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>AI CONTENT TEAM</h1>
+<p>Tim produksi konten YouTube Shorts — fokus fakta unik daerah Indonesia.</p>
+</div></header>
+<main>
+<section class="panel">
+<h2>Tim AI</h2>
+<div class="roles">
+<div class="role"><b>RAKA</b><span>Riset ide, fakta, dan sumber yang dapat diperiksa.</span></div>
+<div class="role"><b>SINTA</b><span>Hook, naskah narasi, judul, dan alur cerita.</span></div>
+<div class="role"><b>BIMA</b><span>Storyboard, visual, teks layar, dan panduan CapCut.</span></div>
+</div>
+</section>
+<section class="panel">
+<h2>Buat konsep video</h2>
+<label for="topic">Topik atau nama daerah</label>
+<input id="topic" placeholder="Contoh: Danau Toba, Sumatera Utara">
+<label for="style">Gaya video</label>
+<select id="style"><option>Fakta unik dan informatif</option><option>Sejarah singkat daerah</option><option>Tempat wisata dan keunikannya</option><option>Kisah lokal yang menarik</option><option>Video random / eksperimen</option></select>
+<label for="duration">Durasi</label>
+<select id="duration"><option value="30">30 detik</option><option value="45" selected>45 detik</option><option value="60">60 detik</option></select>
+<label for="notes">Catatan tambahan (opsional)</label>
+<textarea id="notes" placeholder="Contoh: bahasa santai, pembuka harus bikin penasaran."></textarea>
+<button class="primary" onclick="makePrompt()">Jalankan 3 karyawan — susun prompt</button>
+</section>
+<section class="panel">
+<h2>Prompt siap digunakan di ChatGPT</h2>
+<div id="output">Isi topik, lalu tekan tombol “Jalankan 3 karyawan”. Prompt akan muncul di sini.</div>
+<div class="actions">
+<button class="secondary" onclick="copyPrompt()">Salin prompt</button>
+<button class="secondary" onclick="clearPrompt()">Bersihkan</button>
+</div>
+<p class="note" id="status">Setelah disalin, tempel prompt ini ke percakapan ChatGPT untuk menjalankan alur RAKA → SINTA → BIMA.</p>
+</section>
+<section class="panel">
+<h2>Catatan penggunaan</h2>
+<p class="note">Versi awal ini adalah pembuat prompt, bukan tiga agen AI otonom. Halaman ini tidak mencari data sendiri dan tidak membuat video otomatis. ChatGPT membantu mengolah prompt sesuai batas penggunaan akun. Periksa fakta dan sumber, serta pastikan aset visual boleh digunakan sebelum mengunggah video.</p>
+</section>
+<footer>AI Content Team · Prototype gratis · Versi simulasi</footer>
+</main>
+<script>
+function makePrompt(){
+ const topic=document.getElementById('topic').value.trim();
+ if(!topic){alert('Isi topik atau nama daerah terlebih dahulu.');return;}
+ const style=document.getElementById('style').value;
+ const duration=document.getElementById('duration').value;
+ const notes=document.getElementById('notes').value.trim()||'Tidak ada catatan tambahan.';
+ const p=`Bertindaklah sebagai satu tim produksi YouTube Shorts yang terdiri dari tiga peran dan bekerja berurutan. Jangan melewati tahapan.\n\nTOPIK: ${topic}\nGAYA: ${style}\nDURASI: ${duration} detik\nCATATAN: ${notes}\nFORMAT: video vertikal 9:16, bahasa Indonesia yang jelas dan mudah dipahami.\n\nTAHAP 1 — RAKA (RISET)\n- Temukan beberapa fakta menarik yang relevan dengan topik.\n- Utamakan sumber resmi atau sumber tepercaya dan cantumkan tautan sumber.\n- Bedakan fakta terverifikasi dari hal yang belum pasti.\n- Jangan mengarang angka, sejarah, kutipan, atau klaim.\n- Pilih satu sudut cerita paling menarik untuk durasi yang diminta.\n\nTAHAP 2 — SINTA (PENULIS NASKAH)\nBerdasarkan hasil RAKA:\n- Buat hook kuat pada 1–3 detik pertama.\n- Tulis narasi dengan durasi sesuai target.\n- Susun alur pembuka, isi, dan penutup.\n- Buat judul, caption, dan ajakan berkomentar yang wajar.\n- Jangan menambahkan fakta yang tidak didukung riset.\n\nTAHAP 3 — BIMA (PRODUSER)\nBerdasarkan naskah SINTA:\n- Buat storyboard per adegan dengan perkiraan durasi.\n- Berikan saran visual atau footage yang relevan untuk setiap adegan.\n- Tulis teks layar dan subtitle singkat.\n- Berikan langkah edit yang mudah diikuti di CapCut Android versi gratis.\n- Utamakan aset gratis dan legal; jangan menyarankan fitur berbayar.\n\nHASIL AKHIR\nTampilkan hasil RAKA, SINTA, dan BIMA dengan judul yang jelas. Akhiri dengan daftar pemeriksaan fakta, sumber, dan hak penggunaan visual sebelum video dipublikasikan. Jangan mengklaim video sudah dibuat.`;
+ document.getElementById('output').textContent=p;
+ document.getElementById('status').textContent='Prompt sudah disusun. Tekan Salin prompt, lalu tempel ke ChatGPT.';
+}
+async function copyPrompt(){
+ const t=document.getElementById('output').textContent;
+ if(t.startsWith('Isi topik')){alert('Buat prompt terlebih dahulu.');return;}
+ try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Prompt berhasil disalin. Tempelkan ke ChatGPT.';}
+ catch(e){document.getElementById('status').textContent='Salin manual: tekan lama teks prompt, pilih Salin.';}
+}
+function clearPrompt(){document.getElementById('output').textContent='Isi topik, lalu tekan tombol “Jalankan 3 karyawan”. Prompt akan muncul di sini.';document.getElementById('status').textContent='Prompt dibersihkan.';}
+</script>
+</body>
+</html>
