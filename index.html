@@ -68,7 +68,7 @@ function getTopic(){
 }
 const refs=document.getElementById('refs'),preview=document.getElementById('preview'),fileinfo=document.getElementById('fileinfo');let selected=[];
 refs.addEventListener('change',()=>{selected=Array.from(refs.files||[]);preview.innerHTML='';selected.forEach(f=>{const u=URL.createObjectURL(f);let el;if(f.type.startsWith('image/')){el=document.createElement('img');el.alt=f.name;el.src=u}else if(f.type.startsWith('video/')){el=document.createElement('video');el.src=u;el.muted=true;el.controls=true}else{return}preview.appendChild(el)});fileinfo.textContent=selected.length?selected.length+' file dipilih: '+selected.map(f=>f.name).join(', '):'Belum ada file dipilih.'});
-document.getElementById('build').addEventListener('click',()=>{const topic=getTopic();if(!topic){alert('Isi topik atau tujuan terlebih dahulu.');return}const job=document.getElementById('job').value;const files=selected.map(f=>'- '+f.name+' ('+f.type+', '+Math.round(f.size/1024)+' KB)').join('\n')||'Tidak ada file referensi.';const clip=job==='clip';const text=`AI CONTENT TEAM — BRIEF PRODUKSI TERPADU
+document.getElementById('build').addEventListener('click',()=>{const job=document.getElementById('job').value;const topic=job==='clip'?'Analisis video yang diunggah':getTopic();if(!topic){alert('Isi topik atau tujuan terlebih dahulu.');return}const files=selected.map(f=>'- '+f.name+' ('+f.type+', '+Math.round(f.size/1024)+' KB)').join('\n')||'Tidak ada file referensi.';const clip=job==='clip';const text=`AI CONTENT TEAM — BRIEF PRODUKSI TERPADU
 JENIS PEKERJAAN: ${document.getElementById('job').selectedOptions[0].text}
 TOPIK/TUJUAN: ${topic}
 GENRE: ${document.getElementById('genre').value}
@@ -104,10 +104,10 @@ document.getElementById('runTeam').addEventListener('click',async()=>{
  const topic=getTopic();
  const status=document.getElementById('teamStatus');
  const out=document.getElementById('teamOutput');
+ if(jobSelect.value==='clip'){status.textContent='Clipper: antarmuka siap, tetapi pemotongan otomatis dan ekspor MP4 belum terpasang. Belum ada video yang diproses.';return}
  if(!topic){status.textContent='Isi topik terlebih dahulu.';return}
  if(!endpoint){status.textContent='Masukkan alamat backend Worker terlebih dahulu.';return}
  if(!/^https:\/\//i.test(endpoint)){status.textContent='Alamat backend harus diawali https://';return}
- if(jobSelect.value==='clip'){status.textContent='Clipper: antarmuka siap, tetapi pemotongan otomatis dan ekspor MP4 belum terpasang. Belum ada video yang diproses.';return}
  status.textContent='Menghubungkan backend dan menjalankan lima tahap teks. Tunggu hingga selesai.';
  out.innerHTML='';
  const payload={topic,job:document.getElementById('job').selectedOptions[0].text,genre:document.getElementById('genre').value,visual:document.getElementById('visual').value,duration:document.getElementById('duration').value,notes:document.getElementById('notes').value,reference_files:selected.map(f=>f.name)};
