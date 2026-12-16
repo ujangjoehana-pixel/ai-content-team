@@ -62,7 +62,7 @@ export async function handlePoints(request,env,headers) {
     if(!exists) {
       await env.DB.batch([
         env.DB.prepare("INSERT INTO daily_allowances (user_id,allowance_date,granted_points) VALUES (?,?,?) ON CONFLICT(user_id,allowance_date) DO NOTHING").bind(userId,date,allowance),
-        env.DB.prepare("INSERT INTO point_ledger (id,user_id,delta,transaction_type,reference_id,description) SELECT ?,?,?, 'daily_grant', ?, ? WHERE changes()=1 ON CONFLICT(transaction_type,reference_id) DO NOTHING").bind(grantId,userId,allowance,grantId,"Jatah harian "+date)
+        env.DB.prepare("INSERT INTO point_ledger (id,user_id,delta,transaction_type,reference_id,description) SELECT ?,?,?, 'daily_grant', ?, ? WHERE changes()=1 AND ? > 0 ON CONFLICT(transaction_type,reference_id) DO NOTHING").bind(grantId,userId,allowance,grantId,"Jatah harian "+date,allowance)
       ]);
     }
     const daily=await env.DB.prepare("SELECT granted_points FROM daily_allowances WHERE user_id=? AND allowance_date=?").bind(userId,date).first();
