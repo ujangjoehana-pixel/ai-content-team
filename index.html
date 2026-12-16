@@ -36,6 +36,14 @@
 <div class="role" style="margin-top:9px"><b>Gemini · Riset dan bantuan naskah</b><span class="muted">Gunakan untuk mengembangkan ide, naskah, dan evaluasi. Fitur pembuatan video tidak dijamin gratis untuk semua akun.</span><p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Buka Gemini</a></p></div>
 <div class="role" style="margin-top:9px"><b>Aturan biaya</b><span class="muted">Target biaya Rp0. Jangan membeli kredit, mengaktifkan langganan, atau memakai layanan berbayar tanpa persetujuan. Jika kuota gratis habis, hentikan proses render dan tunggu kuota tersedia lagi.</span></div>
 </section>
+
+<section class="panel"><h2>6. Jalankan tim AI (backend)</h2>
+<p class="muted">Setelah backend Cloudflare dipasang, masukkan alamat Worker di bawah. Jangan masukkan API key di sini. Tahap ini mengirim brief teks saja; file foto/video belum diunggah.</p>
+<label for="backendUrl">Alamat backend Cloudflare Worker</label><input id="backendUrl" type="url" placeholder="https://nama-worker.nama-akun.workers.dev/run">
+<button class="primary" id="runTeam" type="button">Jalankan RAKA → SINTA → BIMA → NAYA → DARA</button>
+<div class="status" id="teamStatus">Backend belum dihubungkan.</div>
+<div id="teamOutput" style="margin-top:12px"></div>
+</section>
 <section class="panel"><h2>Status kemampuan yang sebenarnya</h2><div class="warning"><b>Belum menjadi agen otonom.</b> Website GitHub Pages ini adalah frontend statis. Ia dapat mengumpulkan pilihan dan menampilkan pratinjau file lokal, tetapi belum mengirim file ke AI, menjalankan lima agen, mengakses Google Flow/Gemini, memotong video otomatis, atau merender MP4. Itu memerlukan backend dan layanan AI/pemrosesan. Tidak ada API key atau kuota gratis yang boleh diasumsikan tersedia.</div><p class="muted">Versi ini tidak mengunggah file ke server dan tidak menyimpan file. Jangan memasukkan materi rahasia. Target pengembangan berikutnya adalah backend orkestrasi dan pemrosesan lokal/gratis, setelah jalur layanan yang benar-benar tersedia dapat dipastikan.</p></section>
 <footer class="muted" style="text-align:center;padding:15px">AI Content Team · Prototype dashboard · Tidak menjanjikan MP4 sebelum benar-benar dirender</footer>
 </main>
@@ -71,4 +79,24 @@ Tampilkan hasil tiap tahap secara berurutan, daftar file yang benar-benar tersed
 document.getElementById('output').textContent=text;document.getElementById('status').textContent='Brief disusun. File yang dipilih masih berada di perangkat dan belum dikirim ke agen AI.'});
 document.getElementById('copy').addEventListener('click',async()=>{const t=document.getElementById('output').textContent;if(t.startsWith('Isi pekerjaan')){alert('Susun brief terlebih dahulu.');return}try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Brief berhasil disalin. File referensi tetap belum terunggah.'}catch(e){document.getElementById('status').textContent='Salin teks secara manual. File referensi belum terunggah.'}});
 document.getElementById('clear').addEventListener('click',()=>{document.querySelectorAll('input:not([type=file]),textarea').forEach(e=>e.value='');document.getElementById('output').textContent='Isi pekerjaan dan topik, lalu tekan tombol untuk menyusun brief.';refs.value='';selected=[];preview.innerHTML='';fileinfo.textContent='Belum ada file dipilih.';document.getElementById('status').textContent='Form dibersihkan.'});
-</script></body></html>
+
+document.getElementById('runTeam').addEventListener('click',async()=>{
+ const endpoint=document.getElementById('backendUrl').value.trim();
+ const topic=document.getElementById('topic').value.trim();
+ const status=document.getElementById('teamStatus');
+ const out=document.getElementById('teamOutput');
+ if(!topic){status.textContent='Isi topik terlebih dahulu.';return}
+ if(!endpoint){status.textContent='Masukkan alamat backend Worker terlebih dahulu.';return}
+ if(!/^https:\/\//i.test(endpoint)){status.textContent='Alamat backend harus diawali https://';return}
+ status.textContent='Menghubungkan backend dan menjalankan lima tahap. Tunggu hingga selesai.';
+ out.innerHTML='';
+ const payload={topic,job:document.getElementById('job').selectedOptions[0].text,genre:document.getElementById('genre').value,visual:document.getElementById('visual').value,duration:document.getElementById('duration').value,notes:document.getElementById('notes').value,reference_files:selected.map(f=>f.name)};
+ try{
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json();
+  if(!response.ok){status.textContent='Backend gagal: '+(data.error||response.statusText)+(data.failed_stage?' · Tahap: '+data.failed_stage:'');if(data.completed_stages?.length)data.completed_stages.forEach(s=>{const box=document.createElement('section');box.className='role';const h=document.createElement('b');h.textContent=s.agent+' · '+s.role;const p=document.createElement('p');p.textContent=s.output;box.append(h,p);out.appendChild(box)});return}
+  status.textContent='Lima tahap teks selesai. MP4 belum dirender; file referensi belum dianalisis.';
+  (data.stages||[]).forEach(s=>{const box=document.createElement('section');box.className='role';box.style.marginBottom='10px';const h=document.createElement('b');h.textContent=s.agent+' · '+s.role;const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=s.output;box.append(h,p);out.appendChild(box)});
+ }catch(e){status.textContent='Tidak dapat menghubungi backend. Periksa alamat Worker, status deploy, dan konfigurasi CORS.'}
+});
+\n</script></body></html>
