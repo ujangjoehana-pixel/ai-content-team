@@ -42,3 +42,9 @@ Video Gemini juga belum siap dipakai: belum ada kredensial Google Cloud, penguji
 ## Dokumentasi Cloudflare D1
 - https://developers.cloudflare.com/d1/reference/migrations/
 - https://developers.cloudflare.com/d1/worker-api/d1-database/
+
+## Pemeriksaan otomatis kode
+Workflow `.github/workflows/backend-check.yml` menjalankan `node --check` pada modul Worker, poin, dan video ketika file backend berubah melalui push atau pull request. Pemeriksaan sintaks ini bukan pengujian integrasi, bukan deploy, dan tidak membuktikan koneksi ke Cloudflare D1 atau layanan Google berjalan.
+
+## Dashboard
+Frontend mengisi alamat Worker yang sebelumnya diberikan untuk mengurangi input manual. Jika alamat Worker berubah, ubah nilai `backendUrl` di `index.html`. Dashboard tetap membutuhkan Worker yang sudah di-deploy dan secret `GEMINI_API_KEY` untuk menjalankan lima tahap teks.
