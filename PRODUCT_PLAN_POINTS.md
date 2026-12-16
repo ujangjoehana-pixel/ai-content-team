@@ -1,40 +1,44 @@
 # AI Content Team — Arah Produk dan Sistem Poin
 
 ## Keputusan produk
-- Proyek utama: AI Content Team untuk membuat konten video pendek dari ide atau referensi.
-- AI Clipper dikeluarkan dari proyek ini dan akan dibuat sebagai proyek terpisah.
-- Model biaya berubah dari target Rp0 menjadi penggunaan layanan AI berbayar melalui sistem poin.
-- Jangan mengaktifkan pembayaran atau pemotongan poin sebelum estimasi biaya, batas harian, dan persetujuan pengguna tersedia.
+- Proyek utama: AI Content Team untuk membuat video pendek dari ide atau referensi.
+- AI Clipper dikeluarkan sepenuhnya dari proyek utama dan akan dibuat sebagai proyek terpisah.
+- Sistem biaya memakai poin internal; poin harian direset setiap hari pukul 00.00 WIB.
+- Jika nanti tersedia top-up, saldo poin yang dibeli dipisahkan dari jatah harian dan tidak ikut reset.
+- Provider video pertama yang akan diuji: fal.ai / MiniMax H3 Max. Rincian harga dan API ada di [backend/VIDEO_PROVIDER.md](backend/VIDEO_PROVIDER.md).
 
-## Aturan poin yang disarankan
-Pisahkan dua jenis poin agar adil dan mudah dipahami:
-1. **Jatah poin harian paket**: direset setiap hari pukul 00.00 WIB; sisa jatah hari itu tidak dibawa ke hari berikutnya.
-2. **Saldo poin top-up**: poin yang dibeli pengguna; tidak ikut reset harian dan hanya berkurang saat dipakai.
-
-Setiap pekerjaan harus menampilkan estimasi poin sebelum dijalankan. Sistem wajib menolak pekerjaan jika saldo tidak cukup atau batas harian tercapai. Catat transaksi penggunaan dan pengembalian poin jika proses gagal. Jangan pernah mempercayai saldo yang hanya dihitung di browser.
+## Aturan poin
+1. Jatah poin harian dan saldo top-up harus dipisahkan.
+2. Sisa jatah harian tidak dibawa ke hari berikutnya.
+3. Poin top-up tidak hangus saat reset harian.
+4. Setiap pekerjaan menampilkan provider, resolusi, durasi, estimasi biaya provider, estimasi poin, dan batas maksimum sebelum dijalankan.
+5. Poin hanya boleh dipotong setelah persetujuan pengguna dan reservasi berhasil di server.
+6. Jika job gagal, reservasi dilepas/refund berdasarkan status provider yang terverifikasi.
+7. Saldo dan transaksi hanya dihitung di server, bukan di browser.
 
 ## Pengamanan biaya
-- Semua kunci API disimpan sebagai secret di backend, bukan di HTML/browser.
-- Harga poin ditetapkan setelah biaya provider yang benar-benar dipilih diketahui; jangan mengarang rasio rupiah/poin.
-- Terapkan batas pemakaian harian dan batas pengeluaran provider di sisi server.
-- Minta persetujuan eksplisit sebelum pembelian paket, top-up, atau mengaktifkan provider berbayar.
-- Tampilkan provider, jenis pekerjaan, estimasi poin, dan kemungkinan biaya tambahan sebelum eksekusi.
-- Jika provider gagal, jangan memotong poin final; lakukan reservasi lalu settlement/refund berdasarkan pemakaian nyata.
+- API key hanya disimpan sebagai Cloudflare Worker Secrets.
+- Jangan mengaktifkan render berbayar sebelum autentikasi, ledger atomik, limit harian, dan persetujuan biaya tersedia.
+- Harga provider dapat berubah; jangan mengunci harga jual poin berdasarkan angka lama.
+- Terapkan batas durasi, resolusi, job aktif, dan total biaya harian.
+- Pembayaran/top-up membutuhkan integrasi gateway dan persetujuan pemilik proyek; jangan membuat transaksi nyata tanpa izin.
 
 ## Urutan pembangunan
-1. Pastikan satu alur produksi end-to-end benar-benar berjalan.
-2. Pilih dan uji API video yang dapat menerima instruksi dari backend serta mengembalikan hasil render MP4.
-3. Bangun akun pengguna dan penyimpanan saldo/transaksi server-side.
-4. Tambahkan jatah poin harian, saldo top-up, batas harian, dan riwayat pemakaian.
-5. Hubungkan agen RAKA → SINTA → BIMA → NAYA → DARA dalam satu alur.
-6. Baru setelah satu alur berhasil, perluas mode random dan referensi.
+1. Stabilkan dashboard dan hapus AI Clipper dari proyek utama.
+2. Bangun autentikasi dan ledger server-side.
+3. Tetapkan besaran jatah harian, nilai tukar poin, dan kebijakan top-up.
+4. Bangun endpoint estimasi tanpa biaya.
+5. Integrasikan fal.ai melalui Cloudflare Worker dengan reservasi poin.
+6. Uji satu render pendek setelah pengguna menyetujui biaya.
+7. Sambungkan tahap RAKA → SINTA → BIMA → NAYA → DARA sampai MP4 benar-benar tersedia.
+8. Tambahkan unggah dan analisis referensi gambar/video.
 
-## Kondisi saat dokumen dibuat
-- Backend Cloudflare Worker yang ada memanggil Gemini API untuk lima tahap teks.
-- Backend saat ini belum mengelola akun, saldo, pembayaran, atau poin.
-- Backend saat ini belum mengirim media referensi ke AI dan belum merender MP4.
-- Tautan Google Flow/Gemini di dashboard bukan integrasi otomatis.
-- AI Clipper sudah dihapus dari antarmuka proyek utama; fitur clipper tidak termasuk ruang lingkup proyek ini.
+## Status aktual
+- Frontend masih prototipe; tidak ada saldo atau transaksi poin aktif.
+- Worker yang ada hanya menjalankan lima tahap teks dengan Gemini.
+- Belum ada akun/autentikasi, ledger, pembayaran, atau endpoint render MP4.
+- Tautan Google Flow dan Gemini di dashboard bukan integrasi otomatis.
+- AI Clipper tidak termasuk ruang lingkup proyek utama.
 
 ## Larangan klaim
-Jangan menyebut proyek sudah otomatis menghasilkan video, sudah memiliki sistem poin, atau sudah menerima pembayaran sampai fungsi tersebut benar-benar dibangun dan diuji.
+Jangan menyebut sistem poin, pembayaran, render otomatis, analisis media, atau ekspor MP4 sudah aktif sebelum fungsi tersebut benar-benar dibangun dan diuji.
