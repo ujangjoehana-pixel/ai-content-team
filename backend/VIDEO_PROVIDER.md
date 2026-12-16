@@ -1,38 +1,43 @@
-# Video Provider — fal.ai / MiniMax H3 Max
+# Video Provider — fal.ai / PixVerse V7
 
 ## Keputusan teknis awal
 
-Provider video pertama yang akan diuji untuk AI Content Team adalah **fal.ai**, endpoint **`minimax/h3-max/text-to-video`**.
+Provider video pertama yang akan diuji untuk AI Content Team adalah **fal.ai**, model **PixVerse V7**.
 
 Alasan:
-- API HTTP resmi dan dapat dipanggil dari Cloudflare Worker.
-- Mendukung antrean request, pemeriksaan status, dan pengambilan hasil MP4.
-- Harga dipublikasikan per detik output sehingga estimasi sebelum render dapat dihitung.
-- API key dapat disimpan sebagai secret backend; tidak boleh masuk ke HTML atau browser.
+- Mendukung video 3–60 detik dalam satu generasi, lebih sesuai dengan video pendek 15–60 detik.
+- Mendukung text-to-video, image-to-video, dan reference-to-video.
+- Mendukung referensi gambar/video dan pembuatan audio.
+- API HTTP dengan queue, status, dan hasil video MP4.
+- API key dapat disimpan sebagai secret backend, tidak perlu diekspos ke browser.
 
-Dokumentasi:
-- Model/API: https://fal.ai/models/minimax/h3-max/text-to-video/api
-- Harga model: https://fal.ai/models/minimax/h3-max/text-to-video
+Dokumentasi resmi:
+- Text-to-video: https://fal.ai/models/pixverse/v7/text-to-video
+- Image-to-video: https://fal.ai/models/pixverse/v7/image-to-video
+- Reference-to-video: https://fal.ai/models/pixverse/v7/reference-to-video
 - Queue API: https://fal.ai/docs/api-reference/inference-api/queue/submit
 - Autentikasi: https://fal.ai/docs/documentation/setting-up/authentication
 
 ## Harga acuan yang terlihat saat pemeriksaan
 
-| Resolusi | Harga per detik | 5 detik | 10 detik | 15 detik |
+| Resolusi | Harga per detik | 15 detik | 30 detik | 60 detik |
 |---|---:|---:|---:|---:|
-| 480p | US$0.05 | US$0.25 | US$0.50 | US$0.75 |
-| 768p | US$0.08 | US$0.40 | US$0.80 | US$1.20 |
-| 1080p | US$0.16 | US$0.80 | US$1.60 | US$2.40 |
+| 480p | US$0.03552 | US$0.5328 | US$1.0656 | US$2.1312 |
+| 720p | US$0.07104 | US$1.0656 | US$2.1312 | US$4.2624 |
+| 1080p | US$0.14208 | US$2.1312 | US$4.2624 | US$8.5248 |
+| 2K | US$0.26640 | US$3.9960 | US$7.9920 | US$15.9840 |
 
-Harga dapat berubah. Backend harus memakai tabel harga konfigurasi yang dapat diperbarui dan menolak render jika harga tidak diketahui atau belum diverifikasi. Estimasi ini hanya biaya model video, belum termasuk biaya teks, penyimpanan, pajak, kurs, atau margin.
+Harga dapat berubah. Untuk reference-to-video, durasi video referensi juga dapat dihitung sebagai durasi tertagih bersama durasi output. Referensi gambar dan audio tidak menambah biaya pada skema harga yang ditampilkan. Audio generation disertakan tanpa biaya tambahan pada endpoint V7 yang diperiksa.
+
+Estimasi di atas hanya biaya model video, belum termasuk biaya Gemini untuk teks, penyimpanan, pajak, kurs, atau margin. Backend harus mengambil harga terbaru dari konfigurasi/price API dan menolak render jika harga tidak diketahui atau belum diverifikasi.
 
 ## Alur yang harus dibangun
 
-1. Pengguna memilih mode dan mengisi brief.
+1. Pengguna memilih mode: video random, dari ide, atau referensi.
 2. Backend membuat naskah dan storyboard.
 3. Backend menghitung estimasi biaya provider dan mengonversinya ke poin internal.
 4. Dashboard menampilkan provider, resolusi, durasi, estimasi poin, dan meminta persetujuan.
-5. Server mengunci/reservasi poin dalam ledger atomik.
+5. Server mereservasi poin dalam ledger atomik.
 6. Worker mengirim job ke fal queue menggunakan secret `FAL_KEY`.
 7. Backend memeriksa status dan mengambil URL MP4 ketika selesai.
 8. Biaya final diselesaikan dari pemakaian yang terverifikasi; kegagalan provider harus melepas reservasi/refund.
@@ -52,7 +57,7 @@ Harga dapat berubah. Backend harus memakai tabel harga konfigurasi yang dapat di
 
 - Belum ada `FAL_KEY` pada Worker.
 - Belum ada database ledger atau autentikasi pengguna.
-- Belum ada aturan final berapa poin harian, kurs poin, dan harga jual poin.
+- Belum ada aturan final besaran poin harian, kurs poin, dan harga jual poin.
 - Belum ada pembayaran/top-up otomatis.
 - Belum ada render yang dijalankan dari dashboard.
 
@@ -60,6 +65,6 @@ Harga dapat berubah. Backend harus memakai tabel harga konfigurasi yang dapat di
 
 1. Siapkan ledger server-side dan autentikasi.
 2. Tetapkan aturan poin harian dan saldo top-up.
-3. Tambahkan endpoint estimasi yang tidak menimbulkan biaya.
+3. Tambahkan endpoint estimasi tanpa biaya.
 4. Tambahkan render hanya setelah autentikasi, reservasi poin, dan batas biaya lulus pengujian.
 5. Uji satu video pendek dengan persetujuan biaya yang jelas.
