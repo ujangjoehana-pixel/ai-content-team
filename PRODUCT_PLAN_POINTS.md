@@ -5,7 +5,8 @@
 - AI Clipper dikeluarkan sepenuhnya dari proyek utama dan akan dibuat sebagai proyek terpisah.
 - Sistem biaya memakai poin internal; poin harian direset setiap hari pukul 00.00 WIB.
 - Jika nanti tersedia top-up, saldo poin yang dibeli dipisahkan dari jatah harian dan tidak ikut reset.
-- Provider video pertama yang akan diuji: fal.ai / PixVerse V7. Rincian harga dan API ada di [backend/VIDEO_PROVIDER.md](backend/VIDEO_PROVIDER.md).
+- Provider video yang direncanakan: Gemini Omni API sebagai integrasi Google resmi pertama; fal.ai / PixVerse V7 sebagai alternatif.
+- Google Flow tetap menjadi opsi manual. Jangan menganggap Flow punya public API resmi atau mengaktifkan wrapper pihak ketiga tanpa persetujuan.
 
 ## Aturan poin
 1. Jatah poin harian dan saldo top-up harus dipisahkan.
@@ -28,16 +29,19 @@
 2. Bangun autentikasi dan ledger server-side.
 3. Tetapkan besaran jatah harian, nilai tukar poin, dan kebijakan top-up.
 4. Bangun endpoint estimasi tanpa biaya.
-5. Integrasikan fal.ai melalui Cloudflare Worker dengan reservasi poin.
-6. Uji satu render pendek setelah pengguna menyetujui biaya.
+5. Integrasikan Gemini Omni video API sebagai provider video resmi pertama.
+6. Tambahkan fal.ai/PixVerse sebagai alternatif.
 7. Sambungkan tahap RAKA → SINTA → BIMA → NAYA → DARA sampai MP4 benar-benar tersedia.
 8. Tambahkan unggah dan analisis referensi gambar/video.
+9. Pertahankan Google Flow sebagai jalur manual, kecuali suatu hari tersedia API resmi yang didukung Google.
 
 ## Status aktual
 - Frontend masih prototipe; tidak ada saldo atau transaksi poin aktif.
 - Worker yang ada hanya menjalankan lima tahap teks dengan Gemini.
 - Belum ada akun/autentikasi, ledger, pembayaran, atau endpoint render MP4.
-- Tautan Google Flow dan Gemini di dashboard bukan integrasi otomatis.
+- Gemini video API belum terhubung.
+- Google Flow hanya tautan manual; tidak ada integrasi otomatis resmi.
+- Upload dan analisis referensi belum tersedia.
 - AI Clipper tidak termasuk ruang lingkup proyek utama.
 
 ## Larangan klaim
