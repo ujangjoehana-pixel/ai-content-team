@@ -5,23 +5,27 @@ Backend ini sedang dikembangkan dari prototipe teks menjadi alur produksi video 
 ## Komponen yang direncanakan
 
 - Gemini API: riset, ide, naskah, dan storyboard teks.
-- fal.ai / PixVerse V7: kandidat provider render video pertama.
+- Gemini Omni video API: kandidat integrasi video Google resmi pertama.
+- fal.ai / PixVerse V7: kandidat provider render alternatif.
+- Google Flow: opsi manual; bukan API resmi yang dapat dikendalikan dashboard.
 - Cloudflare Worker: backend, autentikasi, kontrol biaya, dan orkestrasi.
 - Ledger server-side: jatah poin harian, saldo top-up, reservasi, transaksi, dan refund.
 
-Rincian provider dan estimasi biaya: [VIDEO_PROVIDER.md](./VIDEO_PROVIDER.md).
+Rincian provider, batas durasi, dan status aktual: [VIDEO_PROVIDER.md](./VIDEO_PROVIDER.md).
 
 ## Status saat ini
 
-- Worker lama masih menjalankan lima tahap teks melalui Gemini.
+- Worker lama menjalankan lima tahap teks melalui Gemini.
 - Worker lama belum merender MP4.
-- Sistem akun, autentikasi, ledger poin, pembayaran, dan render fal.ai belum aktif.
-- Dashboard tidak boleh mengklaim saldo atau render sudah tersedia sampai fungsi tersebut dibangun dan diuji.
+- Gemini video API belum terhubung.
+- fal.ai belum terhubung.
+- Google Flow hanya tersedia sebagai tautan manual di dashboard.
+- Sistem akun, autentikasi, ledger poin, pembayaran, dan upload referensi belum aktif.
 
-## Rahasia yang akan dibutuhkan
+## Rahasia yang mungkin dibutuhkan
 
-- `GEMINI_API_KEY` untuk tahap teks.
-- `FAL_KEY` untuk API render video.
+- `GEMINI_API_KEY` untuk tahap teks; nantinya integrasi video sesuai API/model yang dipilih.
+- `FAL_KEY` untuk API render fal.ai jika diaktifkan.
 - Rahasia autentikasi aplikasi.
 
 Simpan semua rahasia melalui Cloudflare Worker Secrets. Jangan pernah menaruh API key di GitHub, HTML, atau browser.
