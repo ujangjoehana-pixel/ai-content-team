@@ -21,8 +21,9 @@ Backend ini mengorkestrasi lima tahap teks dan menyiapkan endpoint video Gemini 
 5. Tambahkan secret `GOOGLE_CLOUD_PROJECT` berisi project ID.
 6. Deploy Worker dengan file `backend/worker.js` dan `backend/video.js` dalam satu direktori modul.
 7. Lindungi hostname Worker dengan Cloudflare Access dan validasi JWT Access pada konfigurasi produksi. Kode awal memeriksa keberadaan assertion; pemeriksaan kriptografis dan kebijakan audience/issuer tetap wajib diperketat sebelum membuka akses pengguna.
-8. Bangun ledger poin dan persetujuan biaya server-side. Jangan set `POINTS_LEDGER_READY=true` atau `RENDER_APPROVAL_READY=true` sebelum keduanya benar-benar selesai diuji.
-9. Hanya setelah semua prasyarat lulus, atur `CF_ACCESS_REQUIRED=true` dan `VIDEO_API_ENABLED=true`.
+8. Simpan `CF_ACCESS_ISSUER` (contoh `https://nama-tim.cloudflareaccess.com`) dan `CF_ACCESS_AUD` (audience tag aplikasi Access) sebagai Worker secrets/vars. Handler memvalidasi tanda tangan JWT, issuer, audience, dan masa berlaku.
+9. Bangun ledger poin dan persetujuan biaya server-side. Jangan set `POINTS_LEDGER_READY=true` atau `RENDER_APPROVAL_READY=true` sebelum keduanya benar-benar selesai diuji.
+10. Hanya setelah semua prasyarat lulus, atur `CF_ACCESS_REQUIRED=true` dan `VIDEO_API_ENABLED=true`.
 
 Secret/variable yang dikenali:
 - `GEMINI_API_KEY`: Gemini API untuk tahap teks.
@@ -32,6 +33,7 @@ Secret/variable yang dikenali:
 - `GEMINI_VIDEO_MODEL`: opsional, default `gemini-omni-1.2-flash`.
 - `VIDEO_API_ENABLED`: harus tetap `false`/tidak disetel selama pengamanan belum lengkap.
 - `CF_ACCESS_REQUIRED`: harus tetap `false`/tidak disetel sampai Access terpasang dan JWT diverifikasi.
+- `CF_ACCESS_ISSUER`, `CF_ACCESS_AUD`: issuer dan audience untuk verifikasi JWT Cloudflare Access.
 - `POINTS_LEDGER_READY`, `RENDER_APPROVAL_READY`: jangan aktifkan sebelum ledger/approval benar-benar berfungsi.
 
 ## Batas saat ini
