@@ -70,12 +70,19 @@ export default {
         "Tugas: " + task,
         "Aturan: jangan mengarang hasil kerja yang belum dilakukan; beri label asumsi; output ringkas tetapi dapat langsung dipakai."
       ].join("\n\n");
-      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }] })
-      });
-      const data = await response.json().catch(() => ({}));
+      let response;
+      let data = {};
+      // Retry temporary provider overload/rate-limit failures; never retry permanent 4xx errors.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }] })
+        });
+        data = await response.json().catch(() => ({}));
+        if (response.ok || ![429, 500, 502, 503, 504].includes(response.status) || attempt === 2) break;
+        await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+      }
       if (!response.ok) return Response.json({
         error: "Tahap " + name + " gagal diproses.", failed_stage: name, provider_status: response.status,
         detail: data.error?.message || "Provider tidak mengembalikan pesan kesalahan.", completed_stages: results
