@@ -26,7 +26,7 @@ Video Gemini juga belum siap dipakai: belum ada kredensial Google Cloud, penguji
 
 ## Konfigurasi
 - `GEMINI_API_KEY`: Gemini API untuk teks.
-- `GEMINI_MODEL`: opsional, default `gemini-2.5-flash`.
+- `GEMINI_MODEL`: opsional, default `gemini-3.5-flash-lite`.
 - `CF_ACCESS_REQUIRED`: harus `true` untuk endpoint poin.
 - `CF_ACCESS_ISSUER`, `CF_ACCESS_AUD`: konfigurasi validasi JWT Cloudflare Access.
 - `DAILY_POINTS_ALLOWANCE`: bilangan bulat non-negatif; reset tanggal mengikuti Asia/Jakarta.
@@ -43,8 +43,14 @@ Video Gemini juga belum siap dipakai: belum ada kredensial Google Cloud, penguji
 - https://developers.cloudflare.com/d1/reference/migrations/
 - https://developers.cloudflare.com/d1/worker-api/d1-database/
 
-## Pemeriksaan otomatis kode
-Workflow `.github/workflows/backend-check.yml` menjalankan `node --check` pada modul Worker, poin, dan video ketika file backend berubah melalui push atau pull request. Pemeriksaan sintaks ini bukan pengujian integrasi, bukan deploy, dan tidak membuktikan koneksi ke Cloudflare D1 atau layanan Google berjalan.
+## Pemeriksaan otomatis dan deployment
+Workflow `.github/workflows/backend-check.yml` menjalankan pemeriksaan sintaks pada modul Worker, poin, dan video.
+
+Workflow `.github/workflows/deploy-worker.yml` men-deploy folder `backend` ke Cloudflare Worker `ai-content-team` setiap ada perubahan backend di branch `main`, atau saat dijalankan manual. Agar aktif, tambahkan dua GitHub Actions secrets pada repository (Settings → Secrets and variables → Actions):
+- `CF_API_TOKEN`: Cloudflare API token dengan izin Workers Scripts: Edit untuk akun yang benar.
+- `CF_ACCOUNT_ID`: Cloudflare Account ID.
+
+Jangan masukkan token ke chat, source code, atau file repository. Setelah kedua secrets tersedia, push backend berikutnya akan memicu deployment otomatis. Workflow deploy belum dapat berhasil sebelum secrets ini dipasang. Pemeriksaan sintaks bukan pengujian integrasi dan tidak membuktikan kredensial provider valid.
 
 ## Dashboard
 Frontend mengisi alamat Worker yang sebelumnya diberikan untuk mengurangi input manual. Jika alamat Worker berubah, ubah nilai `backendUrl` di `index.html`. Dashboard tetap membutuhkan Worker yang sudah di-deploy dan secret `GEMINI_API_KEY` untuk menjalankan lima tahap teks.
