@@ -59,7 +59,7 @@ export async function handleGeminiVideo(request,env,headers){
   if(!["360p","720p","1080p","4k"].includes(resolution))return send({error:"Resolusi tidak didukung."},400);
   if(!["9:16","16:9"].includes(ratio))return send({error:"Rasio tidak didukung."},400);
   if(b.reference_uri)return send({error:"Referensi file belum didukung oleh endpoint ini."},501);
-  const payload={model:env.GEMINI_VIDEO_MODEL||"gemini-omni-1.2-flash",background:true,store:true,input:[{type:"user_input",content:[{type:"text",text:prompt}]}],response_format:[{type:"video",delivery:"inline",aspect_ratio:ratio,resolution,duration:duration+"s"}]};
+  const payload={model:env.GEMINI_VIDEO_MODEL||"gemini-omni-1.2-flash",background:true,store:true,input:[{type:"text",text:prompt}],response_format:[{type:"video",delivery:"inline",aspect_ratio:ratio,resolution,duration:duration+"s"}],generation_config:{video_config:{task:"text_to_video"}}};
   const r=await fetch(base,{method:"POST",headers:{Authorization:"Bearer "+access,"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const d=await r.json().catch(()=>({}));
   if(!r.ok)return send({error:"Google Video API menolak permintaan.",provider_status:r.status,detail:d.error?.message||d},502);
