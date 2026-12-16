@@ -14,6 +14,22 @@ export default {
     }
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     const path = new URL(request.url).pathname;
+    // Read-only diagnostic endpoint: reports configuration presence only, never secret values.
+    if (path === "/health" && request.method === "GET") {
+      return Response.json({
+        status: "worker_reachable",
+        checks: {
+          text_api_key_present: Boolean(env.GEMINI_API_KEY),
+          cloudflare_access_required: env.CF_ACCESS_REQUIRED === "true",
+          d1_binding_present: Boolean(env.DB),
+          daily_points_allowance_configured: Number.isSafeInteger(Number(env.DAILY_POINTS_ALLOWANCE)) && Number(env.DAILY_POINTS_ALLOWANCE) >= 0,
+          google_cloud_project_present: Boolean(env.GOOGLE_CLOUD_PROJECT),
+          google_service_account_present: Boolean(env.GOOGLE_SERVICE_ACCOUNT_JSON),
+          video_api_enabled: env.VIDEO_API_ENABLED === "true"
+        },
+        note: "Pemeriksaan konfigurasi saja; tidak menjalankan render, tidak mengubah saldo, dan tidak menguji kredensial provider."
+      }, { headers: { ...cors, "Cache-Control": "no-store" } });
+    }
     if (path.startsWith("/video/")) return handleGeminiVideo(request, env, cors);
     if (path.startsWith("/points/")) return handlePoints(request, env, cors);
     if (path !== "/run" || request.method !== "POST") {
