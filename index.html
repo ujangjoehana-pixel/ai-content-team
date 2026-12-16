@@ -35,9 +35,9 @@
 
 <section class="panel"><h2>5. Jalankan tim AI (backend)</h2>
 <p class="muted">Setelah backend Cloudflare dipasang, masukkan alamat Worker di bawah. Jangan masukkan API key di sini. Tahap ini mengirim brief teks saja; file foto/video belum diunggah.</p>
-<label for="backendUrl">Alamat backend Cloudflare Worker</label><input id="backendUrl" type="url" placeholder="https://ai-content-team.nama-akun.workers.dev/run">
+<label for="backendUrl">Alamat backend Cloudflare Worker</label><input id="backendUrl" type="url" value="https://ai-content-team.ujangjoehana.workers.dev/run" placeholder="https://nama-worker.nama-akun.workers.dev/run">
 <button class="primary" id="runTeam" type="button">Jalankan RAKA → SINTA → BIMA → NAYA → DARA</button>
-<div class="status" id="teamStatus">Backend belum dihubungkan.</div>
+<div class="status" id="teamStatus">Alamat Worker sudah diisi otomatis. Pastikan Worker sudah di-deploy dan secret GEMINI_API_KEY tersedia.</div>
 <div id="teamOutput" style="margin-top:12px"></div>
 </section>
 <section class="panel"><h2>6. Status kemampuan yang sebenarnya</h2><div class="warning"><b>Belum menjadi agen otonom.</b> Website GitHub Pages ini adalah frontend statis. Ia dapat mengumpulkan pilihan dan menampilkan pratinjau file lokal, tetapi belum mengirim file ke AI, menjalankan lima agen, mengakses Google Flow/Gemini, memotong video otomatis, atau merender MP4. Itu memerlukan backend dan layanan AI/pemrosesan. Tidak ada API key atau kuota gratis yang boleh diasumsikan tersedia.</div><p class="muted">Versi ini tidak mengunggah file ke server dan tidak menyimpan file. Jangan memasukkan materi rahasia. Backend kini memiliki handler video Gemini Omni yang masih terkunci. Target berikutnya adalah akun pengguna, ledger poin aman di server, persetujuan biaya, upload referensi, dan penggabungan klip menjadi MP4 final.</p></section>
