@@ -109,7 +109,7 @@ document.getElementById('healthCheck').addEventListener('click',async()=>{
   if(!response.ok) throw new Error(data.error||('HTTP '+response.status));
   const labels={text_api_key_present:'Gemini API key',cloudflare_access_required:'Cloudflare Access diwajibkan',d1_binding_present:'Database poin D1',daily_points_allowance_configured:'Jatah poin harian',google_cloud_project_present:'Google Cloud project',google_service_account_present:'Kredensial video Google',video_api_enabled:'Render video diaktifkan'};
   const lines=Object.entries(labels).map(([key,label])=>label+': '+(data.checks?.[key]?'TERSEDIA / AKTIF':'BELUM ADA / NONAKTIF'));
-  out.textContent='Status Worker: '+(data.status||'terhubung')+'\\n'+lines.join('\\n')+'\\n\\nCatatan: status tersedia hanya memeriksa keberadaan konfigurasi, bukan validitas kredensial.';
+  out.textContent='Status Worker: '+(data.status||'terhubung')+'\n'+lines.join('\n')+'\n\nCatatan: status tersedia hanya memeriksa keberadaan konfigurasi, bukan validitas kredensial.';
   status.textContent='Worker berhasil dijangkau. Tidak ada render atau pemotongan poin.';
  }catch(e){status.textContent='Pemeriksaan gagal: '+e.message+'. Worker mungkin belum di-deploy atau akses/CORS belum sesuai.'}
 });
