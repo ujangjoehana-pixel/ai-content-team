@@ -3,7 +3,7 @@
 <style>
 :root{font-family:Arial,sans-serif;color:#172033;background:#f2f5fa}*{box-sizing:border-box}body{margin:0}header{background:#101b35;color:white;padding:25px 16px}main{max-width:900px;margin:auto;padding:14px}.panel{background:white;border:1px solid #dce3ee;border-radius:14px;padding:17px;margin:14px 0}h1{margin:0 0 7px}h2{font-size:19px;margin:0 0 13px}.muted{color:#64748b;font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.role{border:1px solid #dce3ee;background:#f8faff;border-radius:10px;padding:12px}.role b{display:block;margin-bottom:5px}label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:white;font:inherit}textarea{min-height:80px}button{border:0;border-radius:9px;padding:13px;font-weight:700;font-size:15px}.primary{background:#2563eb;color:white;width:100%;margin-top:16px}.secondary{background:#e8eefb;color:#1e40af}.row{display:flex;gap:8px;flex-wrap:wrap}.preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.preview img,.preview video{width:110px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #dce3ee}#output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid #dce3ee;border-radius:9px;padding:13px;font-size:13px;line-height:1.5}.warning{background:#fff8e7;border:1px solid #f3d48b;border-radius:10px;padding:12px;font-size:13px;line-height:1.5}.status{font-size:13px;color:#64748b;margin-top:9px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style></head><body>
-<header><main style="padding:0"><h1>AI CONTENT TEAM</h1><div>Dashboard produksi konten dan AI Clipper · Target biaya Rp0</div></main></header>
+<header><main style="padding:0"><h1>AI CONTENT TEAM</h1><div>Dashboard produksi konten AI berbasis poin</div></main></header>
 <main>
 <section class="panel"><h2>Lima anggota produksi</h2><div class="grid">
 <div class="role"><b>RAKA · Riset & ide</b><span class="muted">Mengembangkan konsep semua genre; memverifikasi fakta jika konten faktual.</span></div>
@@ -13,7 +13,7 @@
 <div class="role"><b>DARA · Editor & QC</b><span class="muted">Penyuntingan, subtitle, audio, pemeriksaan, dan ekspor.</span></div>
 </div></section>
 <section class="panel"><h2>1. Pilih pekerjaan</h2>
-<label for="job">Jenis produksi</label><select id="job"><option value="random">Video random — AI pilih ide otomatis</option><option value="new">Buat video dari ide</option><option value="clip">AI Clipper otomatis dari video panjang</option><option value="ref">Buat video menggunakan referensi gambar/video</option></select>
+<label for="job">Jenis produksi</label><select id="job"><option value="random">Video random — AI pilih ide otomatis</option><option value="new">Buat video dari ide</option><option value="ref">Buat video menggunakan referensi gambar/video</option></select>
 <div id="ideaFields"><label for="topic">Topik atau tujuan (opsional untuk mode random)</label><input id="topic" placeholder="Contoh: ucapan ulang tahun, fakta daerah, komedi kantor">
 <label for="genre">Genre</label><select id="genre"><option>Otomatis</option><option>Fakta / dokumenter</option><option>Humor / komedi / parodi</option><option>Horor / misteri / thriller</option><option>Fiksi / drama</option><option>Motivasi / inspirasi</option><option>Edukasi / tutorial</option><option>Sejarah / budaya / wisata</option><option>Random / eksperimen</option><option>Lainnya</option></select>
 <label for="visual">Gaya visual</label><select id="visual"><option>Otomatis</option><option>Sinematik realistis</option><option>Dokumenter</option><option>Kartun 2D</option><option>Komik</option><option>Anime</option><option>Animasi 3D orisinal</option><option>Clay animation</option><option>Stop motion</option><option>Ilustrasi / motion graphics</option><option>Live action</option><option>Eksperimental</option></select>
@@ -25,38 +25,33 @@
 <div class="preview" id="preview"></div><p class="muted" id="fileinfo">Belum ada file dipilih.</p>
 <div class="warning">Foto wajah orang lain hanya digunakan dengan izin yang sesuai. Upload di sini belum mengirim file ke agen AI atau generator video.</div>
 </section>
-<section class="panel" id="clipPanel"><h2>3. AI Clipper</h2><p class="muted">Untuk pekerjaan Clipper, pilih video panjang di bagian referensi. Sistem produksi yang ditargetkan akan mencari momen terbaik secara otomatis.</p>
-<label for="clipdur">Panjang klip hasil</label><select id="clipdur"><option>15 detik</option><option selected>30 detik</option><option>45 detik</option><option>60 detik</option><option>Campuran durasi</option></select>
-<label for="clipcount">Jumlah klip yang diinginkan</label><select id="clipcount"><option>Otomatis sesuai isi video</option><option>3 klip</option><option>5 klip</option><option>10 klip</option></select>
-</section>
-<section class="panel"><h2>4. Hasil brief produksi</h2><button class="primary" id="build">Susun brief produksi</button><div id="output" style="margin-top:13px">Isi pekerjaan dan topik, lalu tekan tombol untuk menyusun brief.</div><div class="row" style="margin-top:10px"><button class="secondary" id="copy">Salin brief</button><button class="secondary" id="clear">Bersihkan</button></div><div class="status" id="status">Brief ini menyatukan instruksi kelima peran dalam satu dokumen.</div></section>
-<section class="panel"><h2>5. Pusat layanan gratis</h2>
-<p class="muted">Tombol ini membuka layanan resmi di tab baru. Dashboard belum dapat mengendalikan layanan tersebut atau mengirim file secara otomatis.</p>
-<div class="role"><b>Google Flow · Generator video utama</b><span class="muted">Cek apakah akun mendapat kuota gratis sebelum membuat video. Kuota dan akses dapat berubah. Jangan lanjut jika muncul pembayaran atau permintaan upgrade.</span><p><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Buka Google Flow</a></p></div>
-<div class="role" style="margin-top:9px"><b>Gemini · Riset dan bantuan naskah</b><span class="muted">Gunakan untuk mengembangkan ide, naskah, dan evaluasi. Fitur pembuatan video tidak dijamin gratis untuk semua akun.</span><p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Buka Gemini</a></p></div>
-<div class="role" style="margin-top:9px"><b>Aturan biaya</b><span class="muted">Target biaya Rp0. Jangan membeli kredit, mengaktifkan langganan, atau memakai layanan berbayar tanpa persetujuan. Jika kuota gratis habis, hentikan proses render dan tunggu kuota tersedia lagi.</span></div>
+<section class="panel"><h2>3. Hasil brief produksi</h2><button class="primary" id="build">Susun brief produksi</button><div id="output" style="margin-top:13px">Isi pekerjaan dan topik, lalu tekan tombol untuk menyusun brief.</div><div class="row" style="margin-top:10px"><button class="secondary" id="copy">Salin brief</button><button class="secondary" id="clear">Bersihkan</button></div><div class="status" id="status">Brief ini menyatukan instruksi kelima peran dalam satu dokumen.</div></section>
+<section class="panel"><h2>4. Koneksi AI dan biaya</h2>
+<p class="muted">Layanan AI akan dipilih berdasarkan kualitas, ketersediaan API, dan biaya. Dashboard belum terhubung langsung ke generator video.</p>
+<div class="role"><b>Google Flow · Referensi generator video</b><span class="muted">Belum terhubung otomatis ke dashboard. Penggunaan melalui situs ini tidak mengurangi poin dashboard dan belum termasuk dalam alur otomatis.</span><p><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Buka Google Flow</a></p></div>
+<div class="role" style="margin-top:9px"><b>Gemini API · Riset dan produksi teks</b><span class="muted">Backend saat ini memakai Gemini API untuk lima tahap teks. Penggunaan API dapat menimbulkan biaya provider; tarif dan batas harus ditampilkan sebelum sistem poin diaktifkan.</span><p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Buka Gemini</a></p></div>
+<div class="role" style="margin-top:9px"><b>Aturan biaya dan poin</b><span class="muted">Sistem poin dan batas harian belum aktif. Tidak ada transaksi atau pemotongan poin yang dilakukan saat ini. Sebelum aktif, dashboard harus menampilkan estimasi poin, batas harian, dan persetujuan pengguna.</span></div>
 </section>
 
-<section class="panel"><h2>6. Jalankan tim AI (backend)</h2>
+<section class="panel"><h2>5. Jalankan tim AI (backend)</h2>
 <p class="muted">Setelah backend Cloudflare dipasang, masukkan alamat Worker di bawah. Jangan masukkan API key di sini. Tahap ini mengirim brief teks saja; file foto/video belum diunggah.</p>
 <label for="backendUrl">Alamat backend Cloudflare Worker</label><input id="backendUrl" type="url" placeholder="https://ai-content-team.nama-akun.workers.dev/run">
 <button class="primary" id="runTeam" type="button">Jalankan RAKA → SINTA → BIMA → NAYA → DARA</button>
 <div class="status" id="teamStatus">Backend belum dihubungkan.</div>
 <div id="teamOutput" style="margin-top:12px"></div>
 </section>
-<section class="panel"><h2>Status kemampuan yang sebenarnya</h2><div class="warning"><b>Belum menjadi agen otonom.</b> Website GitHub Pages ini adalah frontend statis. Ia dapat mengumpulkan pilihan dan menampilkan pratinjau file lokal, tetapi belum mengirim file ke AI, menjalankan lima agen, mengakses Google Flow/Gemini, memotong video otomatis, atau merender MP4. Itu memerlukan backend dan layanan AI/pemrosesan. Tidak ada API key atau kuota gratis yang boleh diasumsikan tersedia.</div><p class="muted">Versi ini tidak mengunggah file ke server dan tidak menyimpan file. Jangan memasukkan materi rahasia. Target pengembangan berikutnya adalah backend orkestrasi dan pemrosesan lokal/gratis, setelah jalur layanan yang benar-benar tersedia dapat dipastikan.</p></section>
+<section class="panel"><h2>6. Status kemampuan yang sebenarnya</h2><div class="warning"><b>Belum menjadi agen otonom.</b> Website GitHub Pages ini adalah frontend statis. Ia dapat mengumpulkan pilihan dan menampilkan pratinjau file lokal, tetapi belum mengirim file ke AI, menjalankan lima agen, mengakses Google Flow/Gemini, memotong video otomatis, atau merender MP4. Itu memerlukan backend dan layanan AI/pemrosesan. Tidak ada API key atau kuota gratis yang boleh diasumsikan tersedia.</div><p class="muted">Versi ini tidak mengunggah file ke server dan tidak menyimpan file. Jangan memasukkan materi rahasia. Target pengembangan berikutnya adalah backend orkestrasi, akun pengguna, sistem poin aman di server, batas pemakaian harian, dan integrasi API video yang benar-benar dapat merender MP4.</p></section>
 <footer class="muted" style="text-align:center;padding:15px">AI Content Team · Prototype dashboard · Tidak menjanjikan MP4 sebelum benar-benar dirender</footer>
 </main>
 <script>
 const jobSelect=document.getElementById('job');
 const ideaFields=document.getElementById('ideaFields');
 const referencePanel=document.getElementById('referencePanel');
-const clipPanel=document.getElementById('clipPanel');
+
 function updateJobView(){
  const j=jobSelect.value;
- ideaFields.hidden=(j==='clip'||j==='random');
- referencePanel.hidden=(j==='new'||j==='random');
- clipPanel.hidden=(j!=='clip');
+ ideaFields.hidden=(j==='random');
+ referencePanel.hidden=(j!=='ref');
 }
 jobSelect.addEventListener('change',updateJobView);
 updateJobView();
@@ -68,7 +63,7 @@ function getTopic(){
 }
 const refs=document.getElementById('refs'),preview=document.getElementById('preview'),fileinfo=document.getElementById('fileinfo');let selected=[];
 refs.addEventListener('change',()=>{selected=Array.from(refs.files||[]);preview.innerHTML='';selected.forEach(f=>{const u=URL.createObjectURL(f);let el;if(f.type.startsWith('image/')){el=document.createElement('img');el.alt=f.name;el.src=u}else if(f.type.startsWith('video/')){el=document.createElement('video');el.src=u;el.muted=true;el.controls=true}else{return}preview.appendChild(el)});fileinfo.textContent=selected.length?selected.length+' file dipilih: '+selected.map(f=>f.name).join(', '):'Belum ada file dipilih.'});
-document.getElementById('build').addEventListener('click',()=>{const job=document.getElementById('job').value;const topic=job==='clip'?'Analisis video yang diunggah':getTopic();if(!topic){alert('Isi topik atau tujuan terlebih dahulu.');return}const files=selected.map(f=>'- '+f.name+' ('+f.type+', '+Math.round(f.size/1024)+' KB)').join('\n')||'Tidak ada file referensi.';const clip=job==='clip';const text=`AI CONTENT TEAM — BRIEF PRODUKSI TERPADU
+document.getElementById('build').addEventListener('click',()=>{const job=document.getElementById('job').value;const topic=getTopic();if(!topic){alert('Isi topik atau tujuan terlebih dahulu.');return}const files=selected.map(f=>'- '+f.name+' ('+f.type+', '+Math.round(f.size/1024)+' KB)').join('\n')||'Tidak ada file referensi.';const text=`AI CONTENT TEAM — BRIEF PRODUKSI TERPADU
 JENIS PEKERJAAN: ${document.getElementById('job').selectedOptions[0].text}
 TOPIK/TUJUAN: ${topic}
 GENRE: ${document.getElementById('genre').value}
@@ -77,13 +72,13 @@ DURASI TARGET: ${document.getElementById('duration').value}
 CATATAN: ${document.getElementById('notes').value||'Tidak ada'}
 FILE REFERENSI YANG DIPILIH:
 ${files}
-${clip?'MODE CLIPPER: OTOMATIS. Cari momen paling menarik, pilih bagian dengan konteks utuh, buat klip vertikal 9:16, subtitle, judul, dan caption. Target durasi '+document.getElementById('clipdur').value+'; jumlah '+document.getElementById('clipcount').value+'.':''}
+
 
 ALUR KERJA WAJIB — JANGAN LOMPATI TAHAP:
 1. RAKA: kembangkan konsep atau analisis materi; untuk fakta gunakan sumber tepercaya, untuk fiksi beri label fiksi.
 2. SINTA: susun hook, naskah/narasi, dialog, judul, caption, dan CTA.
 3. BIMA: storyboard, gaya visual, framing, konsistensi karakter/lokasi, subtitle dan audio.
-4. NAYA: pilih jalur generator yang benar-benar bisa digunakan gratis. Jangan menganggap kuota tersedia. Jangan membeli kredit, berlangganan, memakai API berbayar, atau bypass.
+4. NAYA: pilih generator yang terintegrasi dan tersedia melalui API. Periksa biaya provider dan kebutuhan poin sebelum menjalankan render. Jangan mengklaim render selesai jika belum.
 5. DARA: susun klip, audio, subtitle, lakukan QC dan render MP4 hanya jika alat benar-benar tersedia.
 
 ATURAN REFERENSI:
@@ -104,7 +99,6 @@ document.getElementById('runTeam').addEventListener('click',async()=>{
  const topic=getTopic();
  const status=document.getElementById('teamStatus');
  const out=document.getElementById('teamOutput');
- if(jobSelect.value==='clip'){status.textContent='Clipper: antarmuka siap, tetapi pemotongan otomatis dan ekspor MP4 belum terpasang. Belum ada video yang diproses.';return}
  if(!topic){status.textContent='Isi topik terlebih dahulu.';return}
  if(!endpoint){status.textContent='Masukkan alamat backend Worker terlebih dahulu.';return}
  if(!/^https:\/\//i.test(endpoint)){status.textContent='Alamat backend harus diawali https://';return}
