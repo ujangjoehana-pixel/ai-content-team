@@ -1,3 +1,4 @@
+import { handleGeminiVideo } from "./video.js";
 export default {
   async fetch(request, env) {
     const cors = {
@@ -11,6 +12,7 @@ export default {
       return new Response("Origin not allowed", { status: 403 });
     }
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+    if (new URL(request.url).pathname.startsWith("/video/")) return handleGeminiVideo(request, env, cors);
     if (new URL(request.url).pathname !== "/run" || request.method !== "POST") {
       return Response.json({ error: "Use POST /run" }, { status: 404, headers: cors });
     }
