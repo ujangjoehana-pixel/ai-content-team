@@ -98,10 +98,10 @@ document.getElementById('clear').addEventListener('click',()=>{document.querySel
 
 document.getElementById('healthCheck').addEventListener('click',async()=>{
  let endpoint=document.getElementById('backendUrl').value.trim();
- endpoint=endpoint.replace(/\\/run\\/?$/i,'').replace(/\\/$/,'')+'/health';
+ endpoint=endpoint.replace(/\/run\/?$/i,'').replace(/\/$/,'')+'/health';
  const status=document.getElementById('healthStatus');
  const out=document.getElementById('healthOutput');
- if(!/^https:\\/\\//i.test(endpoint)){status.textContent='Alamat backend harus diawali https://';return}
+ if(!/^https:\/\//i.test(endpoint)){status.textContent='Alamat backend harus diawali https://';return}
  status.textContent='Memeriksa Worker...';out.textContent='';
  try{
   const response=await fetch(endpoint,{method:'GET',headers:{'Accept':'application/json'},cache:'no-store'});
