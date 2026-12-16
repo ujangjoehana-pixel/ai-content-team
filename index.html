@@ -13,19 +13,19 @@
 <div class="role"><b>DARA · Editor & QC</b><span class="muted">Penyuntingan, subtitle, audio, pemeriksaan, dan ekspor.</span></div>
 </div></section>
 <section class="panel"><h2>1. Pilih pekerjaan</h2>
-<label for="job">Jenis produksi</label><select id="job"><option value="new">Buat video baru dari ide</option><option value="clip">AI Clipper otomatis dari video panjang</option><option value="ref">Buat video menggunakan referensi gambar/video</option></select>
-<label for="topic">Topik atau tujuan</label><input id="topic" placeholder="Contoh: ucapan ulang tahun, fakta daerah, komedi kantor">
+<label for="job">Jenis produksi</label><select id="job"><option value="random">Video random — AI pilih ide otomatis</option><option value="new">Buat video dari ide</option><option value="clip">AI Clipper otomatis dari video panjang</option><option value="ref">Buat video menggunakan referensi gambar/video</option></select>
+<div id="ideaFields"><label for="topic">Topik atau tujuan (opsional untuk mode random)</label><input id="topic" placeholder="Contoh: ucapan ulang tahun, fakta daerah, komedi kantor">
 <label for="genre">Genre</label><select id="genre"><option>Otomatis</option><option>Fakta / dokumenter</option><option>Humor / komedi / parodi</option><option>Horor / misteri / thriller</option><option>Fiksi / drama</option><option>Motivasi / inspirasi</option><option>Edukasi / tutorial</option><option>Sejarah / budaya / wisata</option><option>Random / eksperimen</option><option>Lainnya</option></select>
 <label for="visual">Gaya visual</label><select id="visual"><option>Otomatis</option><option>Sinematik realistis</option><option>Dokumenter</option><option>Kartun 2D</option><option>Komik</option><option>Anime</option><option>Animasi 3D orisinal</option><option>Clay animation</option><option>Stop motion</option><option>Ilustrasi / motion graphics</option><option>Live action</option><option>Eksperimental</option></select>
 <label for="duration">Durasi target</label><select id="duration"><option>15 detik</option><option selected>30 detik</option><option>45 detik</option><option>60 detik</option><option>Otomatis sesuai materi</option></select>
-<label for="notes">Catatan khusus</label><textarea id="notes" placeholder="Bahasa, suasana, jumlah karakter, target penonton, dan lainnya"></textarea>
+<label for="notes">Catatan khusus (opsional)</label><textarea id="notes" placeholder="Bahasa, suasana, jumlah karakter, target penonton, dan lainnya"></textarea></div>
 </section>
-<section class="panel"><h2>2. Referensi bahan</h2><p class="muted">Pilih gambar dan/atau video dari perangkat. Pratinjau hanya tampil di browser ini.</p>
+<section class="panel" id="referencePanel"><h2>2. Referensi bahan</h2><p class="muted">Pilih gambar dan/atau video dari perangkat. Pratinjau hanya tampil di browser ini.</p>
 <label for="refs">Upload foto, gambar, atau video referensi</label><input id="refs" type="file" accept="image/*,video/*" multiple>
 <div class="preview" id="preview"></div><p class="muted" id="fileinfo">Belum ada file dipilih.</p>
 <div class="warning">Foto wajah orang lain hanya digunakan dengan izin yang sesuai. Upload di sini belum mengirim file ke agen AI atau generator video.</div>
 </section>
-<section class="panel"><h2>3. AI Clipper otomatis</h2><p class="muted">Untuk pekerjaan Clipper, pilih video panjang di bagian referensi. Sistem produksi yang ditargetkan akan mencari momen terbaik secara otomatis.</p>
+<section class="panel" id="clipPanel"><h2>3. AI Clipper</h2><p class="muted">Untuk pekerjaan Clipper, pilih video panjang di bagian referensi. Sistem produksi yang ditargetkan akan mencari momen terbaik secara otomatis.</p>
 <label for="clipdur">Panjang klip hasil</label><select id="clipdur"><option>15 detik</option><option selected>30 detik</option><option>45 detik</option><option>60 detik</option><option>Campuran durasi</option></select>
 <label for="clipcount">Jumlah klip yang diinginkan</label><select id="clipcount"><option>Otomatis sesuai isi video</option><option>3 klip</option><option>5 klip</option><option>10 klip</option></select>
 </section>
@@ -39,7 +39,7 @@
 
 <section class="panel"><h2>6. Jalankan tim AI (backend)</h2>
 <p class="muted">Setelah backend Cloudflare dipasang, masukkan alamat Worker di bawah. Jangan masukkan API key di sini. Tahap ini mengirim brief teks saja; file foto/video belum diunggah.</p>
-<label for="backendUrl">Alamat backend Cloudflare Worker</label><input id="backendUrl" type="url" placeholder="https://nama-worker.nama-akun.workers.dev/run">
+<label for="backendUrl">Alamat backend Cloudflare Worker</label><input id="backendUrl" type="url" placeholder="https://ai-content-team.nama-akun.workers.dev/run">
 <button class="primary" id="runTeam" type="button">Jalankan RAKA → SINTA → BIMA → NAYA → DARA</button>
 <div class="status" id="teamStatus">Backend belum dihubungkan.</div>
 <div id="teamOutput" style="margin-top:12px"></div>
@@ -48,9 +48,27 @@
 <footer class="muted" style="text-align:center;padding:15px">AI Content Team · Prototype dashboard · Tidak menjanjikan MP4 sebelum benar-benar dirender</footer>
 </main>
 <script>
+const jobSelect=document.getElementById('job');
+const ideaFields=document.getElementById('ideaFields');
+const referencePanel=document.getElementById('referencePanel');
+const clipPanel=document.getElementById('clipPanel');
+function updateJobView(){
+ const j=jobSelect.value;
+ ideaFields.hidden=(j==='clip'||j==='random');
+ referencePanel.hidden=(j==='new'||j==='random');
+ clipPanel.hidden=(j!=='clip');
+}
+jobSelect.addEventListener('change',updateJobView);
+updateJobView();
+const randomIdeas=['Kisah misteri di desa terpencil','Fakta unik hewan yang jarang diketahui','Komedi singkat tentang kehidupan sehari-hari','Keajaiban alam Indonesia','Cerita inspiratif tentang pantang menyerah','Sejarah unik yang jarang dibahas'];
+function getTopic(){
+ const field=document.getElementById('topic');
+ if(jobSelect.value==='random'&&!field.value.trim()) return randomIdeas[Math.floor(Math.random()*randomIdeas.length)];
+ return field.value.trim();
+}
 const refs=document.getElementById('refs'),preview=document.getElementById('preview'),fileinfo=document.getElementById('fileinfo');let selected=[];
 refs.addEventListener('change',()=>{selected=Array.from(refs.files||[]);preview.innerHTML='';selected.forEach(f=>{const u=URL.createObjectURL(f);let el;if(f.type.startsWith('image/')){el=document.createElement('img');el.alt=f.name;el.src=u}else if(f.type.startsWith('video/')){el=document.createElement('video');el.src=u;el.muted=true;el.controls=true}else{return}preview.appendChild(el)});fileinfo.textContent=selected.length?selected.length+' file dipilih: '+selected.map(f=>f.name).join(', '):'Belum ada file dipilih.'});
-document.getElementById('build').addEventListener('click',()=>{const topic=document.getElementById('topic').value.trim();if(!topic){alert('Isi topik atau tujuan terlebih dahulu.');return}const job=document.getElementById('job').value;const files=selected.map(f=>'- '+f.name+' ('+f.type+', '+Math.round(f.size/1024)+' KB)').join('\n')||'Tidak ada file referensi.';const clip=job==='clip';const text=`AI CONTENT TEAM — BRIEF PRODUKSI TERPADU
+document.getElementById('build').addEventListener('click',()=>{const topic=getTopic();if(!topic){alert('Isi topik atau tujuan terlebih dahulu.');return}const job=document.getElementById('job').value;const files=selected.map(f=>'- '+f.name+' ('+f.type+', '+Math.round(f.size/1024)+' KB)').join('\n')||'Tidak ada file referensi.';const clip=job==='clip';const text=`AI CONTENT TEAM — BRIEF PRODUKSI TERPADU
 JENIS PEKERJAAN: ${document.getElementById('job').selectedOptions[0].text}
 TOPIK/TUJUAN: ${topic}
 GENRE: ${document.getElementById('genre').value}
@@ -81,14 +99,16 @@ document.getElementById('copy').addEventListener('click',async()=>{const t=docum
 document.getElementById('clear').addEventListener('click',()=>{document.querySelectorAll('input:not([type=file]),textarea').forEach(e=>e.value='');document.getElementById('output').textContent='Isi pekerjaan dan topik, lalu tekan tombol untuk menyusun brief.';refs.value='';selected=[];preview.innerHTML='';fileinfo.textContent='Belum ada file dipilih.';document.getElementById('status').textContent='Form dibersihkan.'});
 
 document.getElementById('runTeam').addEventListener('click',async()=>{
- const endpoint=document.getElementById('backendUrl').value.trim();
- const topic=document.getElementById('topic').value.trim();
+ let endpoint=document.getElementById('backendUrl').value.trim();
+ if(endpoint && !/\/run\/?$/i.test(endpoint)) endpoint=endpoint.replace(/\/$/,'')+'/run';
+ const topic=getTopic();
  const status=document.getElementById('teamStatus');
  const out=document.getElementById('teamOutput');
  if(!topic){status.textContent='Isi topik terlebih dahulu.';return}
  if(!endpoint){status.textContent='Masukkan alamat backend Worker terlebih dahulu.';return}
  if(!/^https:\/\//i.test(endpoint)){status.textContent='Alamat backend harus diawali https://';return}
- status.textContent='Menghubungkan backend dan menjalankan lima tahap. Tunggu hingga selesai.';
+ if(jobSelect.value==='clip'){status.textContent='Clipper: antarmuka siap, tetapi pemotongan otomatis dan ekspor MP4 belum terpasang. Belum ada video yang diproses.';return}
+ status.textContent='Menghubungkan backend dan menjalankan lima tahap teks. Tunggu hingga selesai.';
  out.innerHTML='';
  const payload={topic,job:document.getElementById('job').selectedOptions[0].text,genre:document.getElementById('genre').value,visual:document.getElementById('visual').value,duration:document.getElementById('duration').value,notes:document.getElementById('notes').value,reference_files:selected.map(f=>f.name)};
  try{
