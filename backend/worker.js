@@ -1,10 +1,11 @@
 import { handleGeminiVideo } from "./video.js";
+import { handlePoints } from "./points.js";
 export default {
   async fetch(request, env) {
     const cors = {
       "Access-Control-Allow-Origin": "https://ujangjoehana-pixel.github.io",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Cf-Access-Jwt-Assertion",
       "Vary": "Origin"
     };
     const origin = request.headers.get("Origin");
@@ -12,9 +13,11 @@ export default {
       return new Response("Origin not allowed", { status: 403 });
     }
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
-    if (new URL(request.url).pathname.startsWith("/video/")) return handleGeminiVideo(request, env, cors);
-    if (new URL(request.url).pathname !== "/run" || request.method !== "POST") {
-      return Response.json({ error: "Use POST /run" }, { status: 404, headers: cors });
+    const path = new URL(request.url).pathname;
+    if (path.startsWith("/video/")) return handleGeminiVideo(request, env, cors);
+    if (path.startsWith("/points/")) return handlePoints(request, env, cors);
+    if (path !== "/run" || request.method !== "POST") {
+      return Response.json({ error: "Gunakan POST /run atau GET /points/balance." }, { status: 404, headers: cors });
     }
     if (!env.GEMINI_API_KEY) {
       return Response.json({ error: "Backend belum dikonfigurasi: secret GEMINI_API_KEY belum dipasang." }, { status: 503, headers: cors });
@@ -28,12 +31,9 @@ export default {
       return Response.json({ error: "Topik wajib diisi (maksimal 3.000 karakter)." }, { status: 400, headers: cors });
     }
     const brief = {
-      job: String(body.job || "Buat video baru"),
-      topic,
-      genre: String(body.genre || "Otomatis"),
-      visual: String(body.visual || "Otomatis"),
-      duration: String(body.duration || "30 detik"),
-      notes: String(body.notes || ""),
+      job: String(body.job || "Buat video baru"), topic,
+      genre: String(body.genre || "Otomatis"), visual: String(body.visual || "Otomatis"),
+      duration: String(body.duration || "30 detik"), notes: String(body.notes || ""),
       reference_files: Array.isArray(body.reference_files) ? body.reference_files.map(x => String(x).slice(0, 200)) : []
     };
     const model = env.GEMINI_MODEL || "gemini-2.5-flash";
@@ -54,38 +54,25 @@ export default {
         "Tugas: " + task,
         "Aturan: jangan mengarang hasil kerja yang belum dilakukan; beri label asumsi; output ringkas tetapi dapat langsung dipakai."
       ].join("\n\n");
-      const response = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }] })
-        }
-      );
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }] })
+      });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        return Response.json({
-          error: "Tahap " + name + " gagal diproses.",
-          failed_stage: name,
-          provider_status: response.status,
-          detail: data.error?.message || "Provider tidak mengembalikan pesan kesalahan.",
-          completed_stages: results
-        }, { status: 502, headers: cors });
-      }
+      if (!response.ok) return Response.json({
+        error: "Tahap " + name + " gagal diproses.", failed_stage: name, provider_status: response.status,
+        detail: data.error?.message || "Provider tidak mengembalikan pesan kesalahan.", completed_stages: results
+      }, { status: 502, headers: cors });
       const output = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("\n").trim();
-      if (!output) {
-        return Response.json({ error: "Respons kosong pada tahap " + name, failed_stage: name, completed_stages: results }, { status: 502, headers: cors });
-      }
+      if (!output) return Response.json({ error: "Respons kosong pada tahap " + name, failed_stage: name, completed_stages: results }, { status: 502, headers: cors });
       results.push({ agent: name, role, output });
       previous = output;
     }
     return Response.json({
       status: "completed_text_workflow",
-      note: "Lima tahap teks selesai. Tidak ada file referensi yang dianalisis dan tidak ada MP4 yang dirender oleh endpoint ini.",
-      model,
-      brief,
-      stages: results
+      note: "Lima tahap teks selesai. File referensi belum diunggah/dianalisis dan MP4 belum dirender.",
+      model, brief, stages: results
     }, { headers: { ...cors, "Cache-Control": "no-store" } });
   }
 };
-ai-content-team.ujangjoehana.workers.dev
