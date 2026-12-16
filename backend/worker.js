@@ -39,7 +39,7 @@ export default {
       ["RAKA", "Riset dan ide", "Kembangkan konsep. Jika topik faktual, bedakan fakta yang diketahui dari hal yang perlu diverifikasi dan sertakan sumber/tautan yang perlu diperiksa. Jangan mengarang fakta atau sumber."],
       ["SINTA", "Naskah", "Berdasarkan hasil RAKA, buat hook, naskah lengkap sesuai durasi, narasi/dialog, judul, caption, dan CTA. Jaga bahasa alami Indonesia."],
       ["BIMA", "Storyboard", "Buat storyboard per adegan dengan durasi, visual, framing/kamera, lokasi, karakter, audio, dan transisi. Jaga konsistensi visual."],
-      ["NAYA", "Rencana render", "Siapkan rencana render melalui provider fal.ai / MiniMax H3 Max. Sertakan prompt video, rasio, resolusi, durasi yang didukung, dan estimasi biaya provider jika tarif tersedia. Jangan memanggil API render pada tahap ini, jangan menganggap poin sudah aktif, dan jangan mengklaim video telah dirender."],
+      ["NAYA", "Rencana render", "Siapkan rencana render melalui provider fal.ai / PixVerse V7. Sertakan prompt video, rasio, resolusi, durasi yang didukung, dan estimasi biaya provider jika tarif tersedia. Jangan memanggil API render pada tahap ini, jangan menganggap poin sudah aktif, dan jangan mengklaim video telah dirender."],
       ["DARA", "Editing dan QC", "Buat urutan editing, subtitle, audio, daftar pemeriksaan kualitas, dan spesifikasi ekspor. Tegaskan bahwa MP4 belum ada sampai benar-benar di-render."]
     ];
     const results = [];
