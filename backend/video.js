@@ -3,6 +3,30 @@
 function reply(body,status,headers){return Response.json(body,{status,headers:{...headers,"Cache-Control":"no-store"}})}
 function b64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_")}
 function pemBytes(pem){const s=pem.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s/g,"");return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+
+function decodePart(value){const s=value.replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(s+"=".repeat((4-s.length%4)%4)),x=>x.charCodeAt(0))}
+async function verifyAccess(request,env){
+ const jwt=request.headers.get("Cf-Access-Jwt-Assertion");
+ if(!jwt||!env.CF_ACCESS_ISSUER||!env.CF_ACCESS_AUD)return false;
+ const parts=jwt.split(".");if(parts.length!==3)return false;
+ let header,claims;try{header=JSON.parse(new TextDecoder().decode(decodePart(parts[0])));claims=JSON.parse(new TextDecoder().decode(decodePart(parts[1])))}catch{return false}
+ if(header.alg!=="RS256"||!header.kid)return false;
+ const issuer=String(env.CF_ACCESS_ISSUER).replace(/\/$/,"");
+ if(claims.iss!==issuer||!Number.isFinite(claims.exp)||claims.exp<=Date.now()/1000)return false;
+ if(claims.nbf&&claims.nbf>Date.now()/1000)return false;
+ const aud=Array.isArray(claims.aud)?claims.aud:[claims.aud];
+ if(!aud.includes(env.CF_ACCESS_AUD))return false;
+ const certs=await fetch(issuer+"/cdn-cgi/access/certs");
+ if(!certs.ok)return false;
+ const data=await certs.json().catch(()=>({}));
+ const jwk=(data.keys||[]).find(k=>k.kid===header.kid);
+ if(!jwk)return false;
+ try{
+  const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+  return await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decodePart(parts[2]),new TextEncoder().encode(parts[0]+"."+parts[1]));
+ }catch{return false}
+}
+
 async function token(env){
  const a=JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON||"{}");
  if(!a.client_email||!a.private_key)throw Error("GOOGLE_SERVICE_ACCOUNT_JSON belum lengkap");
@@ -22,7 +46,7 @@ export async function handleGeminiVideo(request,env,headers){
  const path=new URL(request.url).pathname;
  const send=(d,s=200)=>reply(d,s,headers);
  if(env.VIDEO_API_ENABLED!=="true")return send({error:"Video API masih dikunci; belum ada render atau biaya.",code:"VIDEO_DISABLED"},503);
- if(env.CF_ACCESS_REQUIRED!=="true"||!request.headers.get("Cf-Access-Jwt-Assertion"))return send({error:"Lindungi Worker dengan Cloudflare Access sebelum membuka render.",code:"ACCESS_REQUIRED"},403);
+ if(env.CF_ACCESS_REQUIRED!=="true"||!(await verifyAccess(request,env)))return send({error:"Token Cloudflare Access tidak valid. Pastikan aplikasi Access, issuer, dan audience sudah dikonfigurasi.",code:"ACCESS_REQUIRED"},403);
  if(env.POINTS_LEDGER_READY!=="true"||env.RENDER_APPROVAL_READY!=="true")return send({error:"Render ditahan sampai ledger poin dan persetujuan biaya tersedia.",code:"BILLING_GUARD"},503);
  if(!env.GOOGLE_CLOUD_PROJECT||!env.GOOGLE_SERVICE_ACCOUNT_JSON)return send({error:"Konfigurasi Google Cloud belum lengkap."},503);
  let access;try{access=await token(env)}catch(e){return send({error:"Autentikasi Google Cloud gagal: "+e.message},502)}
