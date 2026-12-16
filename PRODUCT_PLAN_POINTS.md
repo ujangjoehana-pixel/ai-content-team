@@ -5,7 +5,7 @@
 - AI Clipper dikeluarkan sepenuhnya dari proyek utama dan akan dibuat sebagai proyek terpisah.
 - Sistem biaya memakai poin internal; poin harian direset setiap hari pukul 00.00 WIB.
 - Jika nanti tersedia top-up, saldo poin yang dibeli dipisahkan dari jatah harian dan tidak ikut reset.
-- Provider video pertama yang akan diuji: fal.ai / MiniMax H3 Max. Rincian harga dan API ada di [backend/VIDEO_PROVIDER.md](backend/VIDEO_PROVIDER.md).
+- Provider video pertama yang akan diuji: fal.ai / PixVerse V7. Rincian harga dan API ada di [backend/VIDEO_PROVIDER.md](backend/VIDEO_PROVIDER.md).
 
 ## Aturan poin
 1. Jatah poin harian dan saldo top-up harus dipisahkan.
