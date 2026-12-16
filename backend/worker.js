@@ -52,7 +52,7 @@ export default {
       duration: String(body.duration || "30 detik"), notes: String(body.notes || ""),
       reference_files: Array.isArray(body.reference_files) ? body.reference_files.map(x => String(x).slice(0, 200)) : []
     };
-    const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const stages = [
       ["RAKA", "Riset dan ide", "Kembangkan konsep. Jika topik faktual, bedakan fakta yang diketahui dari hal yang perlu diverifikasi dan sertakan sumber/tautan yang perlu diperiksa. Jangan mengarang fakta atau sumber."],
       ["SINTA", "Naskah", "Berdasarkan hasil RAKA, buat hook, naskah lengkap sesuai durasi, narasi/dialog, judul, caption, dan CTA. Jaga bahasa alami Indonesia."],
