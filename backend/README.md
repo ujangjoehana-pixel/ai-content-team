@@ -5,7 +5,7 @@ Backend ini sedang dikembangkan dari prototipe teks menjadi alur produksi video 
 ## Komponen yang direncanakan
 
 - Gemini API: riset, ide, naskah, dan storyboard teks.
-- fal.ai / MiniMax H3 Max: kandidat provider render video pertama.
+- fal.ai / PixVerse V7: kandidat provider render video pertama.
 - Cloudflare Worker: backend, autentikasi, kontrol biaya, dan orkestrasi.
 - Ledger server-side: jatah poin harian, saldo top-up, reservasi, transaksi, dan refund.
 
