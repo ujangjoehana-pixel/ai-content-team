@@ -1,55 +1,44 @@
 # AI Content Team — Backend
 
-Backend ini mengorkestrasi lima tahap teks dan menyiapkan endpoint video Gemini Omni pada Cloudflare Worker.
+Backend Cloudflare Worker untuk lima tahap teks, fondasi poin harian, dan handler video Gemini yang masih terkunci.
 
-## Status implementasi kode
+## File dan endpoint
+- `POST /run`: lima tahap teks RAKA → SINTA → BIMA → NAYA → DARA menggunakan Gemini API.
+- `GET /points/balance`: membaca saldo ledger dan jatah harian WIB; memerlukan Cloudflare Access dan D1 binding bernama `DB`.
+- `POST /video/start` dan `GET /video/status?id=...`: handler Gemini Omni melalui Vertex AI; tetap terkunci sampai semua prasyarat render terpenuhi.
+- `backend/migrations/0001_points_ledger.sql`: skema akun, jatah harian, ledger, job render, dan persetujuan.
+- `backend/points.js`: autentikasi Cloudflare Access dan pemberian jatah harian satu kali per pengguna per tanggal WIB.
+- `backend/video.js`: OAuth service-account JWT dan handler video.
 
-- `/run`: menjalankan lima tahap teks RAKA → SINTA → BIMA → NAYA → DARA menggunakan Gemini API key.
-- `/video/start`: handler untuk mengirim job video ke Gemini Omni melalui Vertex AI Interactions API.
-- `/video/status?id=...`: handler untuk memeriksa status dan mengambil output video yang dikembalikan API.
-- `backend/video.js`: implementasi OAuth service-account JWT dan endpoint video.
-- `backend/worker.js`: mengimpor handler video.
+## Status yang jujur
+Kode fondasi poin sudah ada, tetapi database D1 belum dibuat/diikat atau migrasinya diterapkan oleh perubahan GitHub ini. Endpoint poin tidak akan aktif sebelum D1, Cloudflare Access, dan konfigurasi jatah harian dipasang. Endpoint saldo hanya membaca/menginisialisasi jatah harian; pembelian, top-up, debit, refund, dan persetujuan render belum tersedia. Jangan aktifkan flag kesiapan poin/render hanya berdasarkan keberadaan file.
 
-**Penting:** endpoint video sengaja dikunci. Kode belum berarti fitur siap digunakan. Permintaan render akan ditolak kecuali Cloudflare Access, konfigurasi Google Cloud, ledger poin, dan gerbang persetujuan biaya sudah tersedia. Tidak ada render atau pemotongan poin yang dilakukan oleh commit ini.
+Video Gemini juga belum siap dipakai: belum ada kredensial Google Cloud, pengujian model, penyimpanan output, penggabungan klip, maupun ekspor MP4. Referensi media belum dikirim ke agen. Google Flow tetap opsi manual.
 
-## Prasyarat untuk menguji Gemini Omni
+## Setup yang masih diperlukan
+1. Buat database D1 baru untuk staging dan terapkan `backend/migrations/0001_points_ledger.sql`.
+2. Tambahkan binding D1 dengan nama `DB` ke Worker.
+3. Lindungi Worker menggunakan Cloudflare Access. Atur `CF_ACCESS_REQUIRED=true`, `CF_ACCESS_ISSUER`, dan `CF_ACCESS_AUD`.
+4. Atur `DAILY_POINTS_ALLOWANCE` ke jumlah poin harian yang sudah diputuskan. Nilai belum ditetapkan otomatis.
+5. Pasang `GEMINI_API_KEY` sebagai Worker secret untuk workflow teks.
+6. Untuk video, siapkan Google Cloud project, aktifkan Vertex AI, service account berizin minimum, lalu simpan `GOOGLE_SERVICE_ACCOUNT_JSON` dan `GOOGLE_CLOUD_PROJECT` sebagai secret/variable. Biarkan `VIDEO_API_ENABLED` tidak aktif.
+7. Implementasikan dan uji alur quote → persetujuan → reservasi atomik → render → charge/refund sebelum membuka render berbayar.
 
-1. Buat/pilih Google Cloud project dan aktifkan Vertex AI API.
-2. Pastikan project memiliki billing dan akses model Gemini Omni yang sesuai.
-3. Buat service account dengan izin minimum yang diperlukan untuk menjalankan Vertex AI (misalnya peran Vertex AI User sesuai kebijakan organisasi).
-4. Simpan seluruh JSON service account sebagai Cloudflare Worker Secret bernama `GOOGLE_SERVICE_ACCOUNT_JSON`.
-5. Tambahkan secret `GOOGLE_CLOUD_PROJECT` berisi project ID.
-6. Deploy Worker dengan file `backend/worker.js` dan `backend/video.js` dalam satu direktori modul.
-7. Lindungi hostname Worker dengan Cloudflare Access dan validasi JWT Access pada konfigurasi produksi. Kode awal memeriksa keberadaan assertion; pemeriksaan kriptografis dan kebijakan audience/issuer tetap wajib diperketat sebelum membuka akses pengguna.
-8. Simpan `CF_ACCESS_ISSUER` (contoh `https://nama-tim.cloudflareaccess.com`) dan `CF_ACCESS_AUD` (audience tag aplikasi Access) sebagai Worker secrets/vars. Handler memvalidasi tanda tangan JWT, issuer, audience, dan masa berlaku.
-9. Bangun ledger poin dan persetujuan biaya server-side. Jangan set `POINTS_LEDGER_READY=true` atau `RENDER_APPROVAL_READY=true` sebelum keduanya benar-benar selesai diuji.
-10. Hanya setelah semua prasyarat lulus, atur `CF_ACCESS_REQUIRED=true` dan `VIDEO_API_ENABLED=true`.
-
-Secret/variable yang dikenali:
-- `GEMINI_API_KEY`: Gemini API untuk tahap teks.
+## Konfigurasi
+- `GEMINI_API_KEY`: Gemini API untuk teks.
 - `GEMINI_MODEL`: opsional, default `gemini-2.5-flash`.
-- `GOOGLE_SERVICE_ACCOUNT_JSON`: service account JSON untuk OAuth Vertex AI video.
-- `GOOGLE_CLOUD_PROJECT`: project ID Google Cloud.
-- `GEMINI_VIDEO_MODEL`: opsional, default `gemini-omni-1.2-flash`.
-- `VIDEO_API_ENABLED`: harus tetap `false`/tidak disetel selama pengamanan belum lengkap.
-- `CF_ACCESS_REQUIRED`: harus tetap `false`/tidak disetel sampai Access terpasang dan JWT diverifikasi.
-- `CF_ACCESS_ISSUER`, `CF_ACCESS_AUD`: issuer dan audience untuk verifikasi JWT Cloudflare Access.
-- `POINTS_LEDGER_READY`, `RENDER_APPROVAL_READY`: jangan aktifkan sebelum ledger/approval benar-benar berfungsi.
+- `CF_ACCESS_REQUIRED`: harus `true` untuk endpoint poin.
+- `CF_ACCESS_ISSUER`, `CF_ACCESS_AUD`: konfigurasi validasi JWT Cloudflare Access.
+- `DAILY_POINTS_ALLOWANCE`: bilangan bulat non-negatif; reset tanggal mengikuti Asia/Jakarta.
+- `DB`: binding database Cloudflare D1.
+- `GOOGLE_SERVICE_ACCOUNT_JSON`, `GOOGLE_CLOUD_PROJECT`, `GEMINI_VIDEO_MODEL`: konfigurasi video, belum disiapkan.
 
-## Batas saat ini
+## Batas fitur
+- Klip Gemini Omni dibatasi kemampuan model/provider; video 30–60 detik memerlukan beberapa klip dan stitching yang belum dibuat.
+- Upload dan analisis referensi belum tersedia.
+- Belum ada pembayaran/top-up, harga poin, transaksi debit/refund, approval UI, editor, atau MP4 final.
+- API key tidak boleh berada di HTML atau repository.
 
-- Durasi tiap klip Gemini Omni: 3–15 detik sesuai model/dokumentasi.
-- Video 30–60 detik harus dibagi menjadi beberapa klip lalu dirangkai; fitur stitching belum ada.
-- Input referensi media belum diaktifkan pada endpoint Worker ini.
-- Output video masih berupa payload/URI provider; belum ada penyimpanan file dan ekspor final MP4 dari editor.
-- Belum ada autentikasi pengguna aplikasi, ledger, reset jatah harian, top-up, pembayaran, atau refund.
-- Google Flow tetap tautan manual; bukan API otomatis resmi.
-
-Dokumentasi API Google:
-- https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-text
-- https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-an-image
-- https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references
-
-## Aturan biaya dan keselamatan
-
-Jangan jalankan render berbayar sebelum pengguna melihat estimasi provider/poin dan menyetujuinya. Saldo harus dikelola server-side dengan reservasi atomik, batas harian, dan refund terverifikasi. API key tidak boleh berada di HTML, browser, atau repository.
+## Dokumentasi Cloudflare D1
+- https://developers.cloudflare.com/d1/reference/migrations/
+- https://developers.cloudflare.com/d1/worker-api/d1-database/
