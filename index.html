@@ -36,6 +36,9 @@
 <section class="panel"><h2>5. Jalankan tim AI (backend)</h2>
 <p class="muted">Setelah backend Cloudflare dipasang, masukkan alamat Worker di bawah. Jangan masukkan API key di sini. Tahap ini mengirim brief teks saja; file foto/video belum diunggah.</p>
 <label for="backendUrl">Alamat backend Cloudflare Worker</label><input id="backendUrl" type="url" value="https://ai-content-team.ujangjoehana.workers.dev/run" placeholder="https://nama-worker.nama-akun.workers.dev/run">
+<div class="row" style="margin-top:12px"><button class="secondary" id="healthCheck" type="button">Periksa koneksi & konfigurasi</button></div>
+<div class="status" id="healthStatus">Pemeriksaan ini tidak menjalankan render dan tidak memakai poin.</div>
+<div id="healthOutput" style="margin-top:8px"></div>
 <button class="primary" id="runTeam" type="button">Jalankan RAKA → SINTA → BIMA → NAYA → DARA</button>
 <div class="status" id="teamStatus">Alamat Worker sudah diisi otomatis. Pastikan Worker sudah di-deploy dan secret GEMINI_API_KEY tersedia.</div>
 <div id="teamOutput" style="margin-top:12px"></div>
@@ -93,6 +96,23 @@ document.getElementById('output').textContent=text;document.getElementById('stat
 document.getElementById('copy').addEventListener('click',async()=>{const t=document.getElementById('output').textContent;if(t.startsWith('Isi pekerjaan')){alert('Susun brief terlebih dahulu.');return}try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Brief berhasil disalin. File referensi tetap belum terunggah.'}catch(e){document.getElementById('status').textContent='Salin teks secara manual. File referensi belum terunggah.'}});
 document.getElementById('clear').addEventListener('click',()=>{document.querySelectorAll('input:not([type=file]),textarea').forEach(e=>e.value='');document.getElementById('output').textContent='Isi pekerjaan dan topik, lalu tekan tombol untuk menyusun brief.';refs.value='';selected=[];preview.innerHTML='';fileinfo.textContent='Belum ada file dipilih.';document.getElementById('status').textContent='Form dibersihkan.'});
 
+document.getElementById('healthCheck').addEventListener('click',async()=>{
+ let endpoint=document.getElementById('backendUrl').value.trim();
+ endpoint=endpoint.replace(/\\/run\\/?$/i,'').replace(/\\/$/,'')+'/health';
+ const status=document.getElementById('healthStatus');
+ const out=document.getElementById('healthOutput');
+ if(!/^https:\\/\\//i.test(endpoint)){status.textContent='Alamat backend harus diawali https://';return}
+ status.textContent='Memeriksa Worker...';out.textContent='';
+ try{
+  const response=await fetch(endpoint,{method:'GET',headers:{'Accept':'application/json'},cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||('HTTP '+response.status));
+  const labels={text_api_key_present:'Gemini API key',cloudflare_access_required:'Cloudflare Access diwajibkan',d1_binding_present:'Database poin D1',daily_points_allowance_configured:'Jatah poin harian',google_cloud_project_present:'Google Cloud project',google_service_account_present:'Kredensial video Google',video_api_enabled:'Render video diaktifkan'};
+  const lines=Object.entries(labels).map(([key,label])=>label+': '+(data.checks?.[key]?'TERSEDIA / AKTIF':'BELUM ADA / NONAKTIF'));
+  out.textContent='Status Worker: '+(data.status||'terhubung')+'\\n'+lines.join('\\n')+'\\n\\nCatatan: status tersedia hanya memeriksa keberadaan konfigurasi, bukan validitas kredensial.';
+  status.textContent='Worker berhasil dijangkau. Tidak ada render atau pemotongan poin.';
+ }catch(e){status.textContent='Pemeriksaan gagal: '+e.message+'. Worker mungkin belum di-deploy atau akses/CORS belum sesuai.'}
+});
 document.getElementById('runTeam').addEventListener('click',async()=>{
  let endpoint=document.getElementById('backendUrl').value.trim();
  if(endpoint && !/\/run\/?$/i.test(endpoint)) endpoint=endpoint.replace(/\/$/,'')+'/run';
