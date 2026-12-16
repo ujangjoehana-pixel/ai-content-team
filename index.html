@@ -9,7 +9,7 @@
 <div class="role"><b>RAKA · Riset & ide</b><span class="muted">Mengembangkan konsep semua genre; memverifikasi fakta jika konten faktual.</span></div>
 <div class="role"><b>SINTA · Naskah</b><span class="muted">Hook, dialog, narasi, judul, caption, dan alur.</span></div>
 <div class="role"><b>BIMA · Visual</b><span class="muted">Storyboard, gaya visual, framing, karakter, dan kesinambungan.</span></div>
-<div class="role"><b>NAYA · Generator</b><span class="muted">Menyiapkan proses video/gambar dengan layanan gratis yang benar-benar tersedia.</span></div>
+<div class="role"><b>NAYA · Generator</b><span class="muted">Menyiapkan render video melalui provider berbayar berbasis poin. Integrasi render belum aktif.</span></div>
 <div class="role"><b>DARA · Editor & QC</b><span class="muted">Penyuntingan, subtitle, audio, pemeriksaan, dan ekspor.</span></div>
 </div></section>
 <section class="panel"><h2>1. Pilih pekerjaan</h2>
@@ -26,11 +26,11 @@
 <div class="warning">Foto wajah orang lain hanya digunakan dengan izin yang sesuai. Upload di sini belum mengirim file ke agen AI atau generator video.</div>
 </section>
 <section class="panel"><h2>3. Hasil brief produksi</h2><button class="primary" id="build">Susun brief produksi</button><div id="output" style="margin-top:13px">Isi pekerjaan dan topik, lalu tekan tombol untuk menyusun brief.</div><div class="row" style="margin-top:10px"><button class="secondary" id="copy">Salin brief</button><button class="secondary" id="clear">Bersihkan</button></div><div class="status" id="status">Brief ini menyatukan instruksi kelima peran dalam satu dokumen.</div></section>
-<section class="panel"><h2>4. Koneksi AI dan biaya</h2>
-<p class="muted">Layanan AI akan dipilih berdasarkan kualitas, ketersediaan API, dan biaya. Dashboard belum terhubung langsung ke generator video.</p>
+<section class="panel"><h2>4. Provider AI dan estimasi biaya</h2>
+<p class="muted">Gemini dipakai untuk tahap teks. fal.ai / MiniMax H3 Max ditetapkan sebagai kandidat provider render pertama; dashboard belum terhubung langsung ke API render.</p>
 <div class="role"><b>Google Flow · Referensi generator video</b><span class="muted">Belum terhubung otomatis ke dashboard. Penggunaan melalui situs ini tidak mengurangi poin dashboard dan belum termasuk dalam alur otomatis.</span><p><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Buka Google Flow</a></p></div>
 <div class="role" style="margin-top:9px"><b>Gemini API · Riset dan produksi teks</b><span class="muted">Backend saat ini memakai Gemini API untuk lima tahap teks. Penggunaan API dapat menimbulkan biaya provider; tarif dan batas harus ditampilkan sebelum sistem poin diaktifkan.</span><p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Buka Gemini</a></p></div>
-<div class="role" style="margin-top:9px"><b>Aturan biaya dan poin</b><span class="muted">Sistem poin dan batas harian belum aktif. Tidak ada transaksi atau pemotongan poin yang dilakukan saat ini. Sebelum aktif, dashboard harus menampilkan estimasi poin, batas harian, dan persetujuan pengguna.</span></div>
+<div class="role" style="margin-top:9px"><b>Fal.ai · MiniMax H3 Max (kandidat render utama)</b><span class="muted">Tarif acuan provider: 480p US$0,05/detik; 768p US$0,08/detik; 1080p US$0,16/detik. Harga dapat berubah. Estimasi poin belum tersedia dan render belum diaktifkan.</span><p><a href="https://fal.ai/models/minimax/h3-max/text-to-video" target="_blank" rel="noopener">Lihat model dan tarif resmi fal.ai</a></p></div><div class="role" style="margin-top:9px"><b>Aturan biaya dan poin</b><span class="muted">Saldo, jatah harian, top-up, dan transaksi belum aktif. Tidak ada pemotongan poin atau render berbayar dari dashboard saat ini. Sebelum aktif, sistem harus menampilkan estimasi poin dan meminta persetujuan pengguna.</span></div>
 </section>
 
 <section class="panel"><h2>5. Jalankan tim AI (backend)</h2>
